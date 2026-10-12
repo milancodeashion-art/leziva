@@ -22,6 +22,41 @@
       "when": 1791793114499,
       "tag": "0002_seed_sample_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791794319472,
+      "tag": "0003_phase3_catalog_inventory_cart",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791794340426,
+      "tag": "0004_grant_is_catalog_admin_anon",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791794520885,
+      "tag": "0005_fix_audit_catalog_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791794589017,
+      "tag": "0006_tighten_catalog_cart_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791794656526,
+      "tag": "0007_variants_insert_id_grant",
+      "breakpoints": true
     }
   ]
 }

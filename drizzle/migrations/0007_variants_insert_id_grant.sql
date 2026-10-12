@@ -1,0 +1,1 @@
+GRANT INSERT (id) ON public.product_variants TO authenticated;

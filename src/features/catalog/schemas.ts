@@ -1,11 +1,12 @@
 import { z } from "zod";
 
-export const SORTS = ["recommended", "newest", "price_asc", "price_desc"] as const;
+export const SORTS = ["recommended", "newest", "price_asc", "price_desc", "name"] as const;
 export const SORT_LABELS: Record<(typeof SORTS)[number], string> = {
   recommended: "Recommended",
   newest: "Newest",
   price_asc: "Price: low to high",
   price_desc: "Price: high to low",
+  name: "Name: A to Z",
 };
 export const PAGE_SIZE = 12;
 
@@ -51,9 +52,13 @@ export const listInputSchema = z.object({
   minPaise: z.number().int().min(0).optional(),
   maxPaise: z.number().int().min(0).optional(),
   inStock: z.boolean().optional(),
+  featured: z.boolean().optional(),
   sort: z.enum(SORTS).default("recommended"),
   page: z.number().int().min(1).max(500).default(1),
   pageSize: z.number().int().min(1).max(48).default(PAGE_SIZE),
+}).refine((v) => v.minPaise === undefined || v.maxPaise === undefined || v.minPaise <= v.maxPaise, {
+  message: "Minimum price must not exceed maximum price",
+  path: ["minPaise"],
 });
 export type ListInput = z.input<typeof listInputSchema>;
 

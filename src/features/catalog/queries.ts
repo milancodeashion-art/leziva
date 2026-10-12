@@ -46,7 +46,9 @@ export function searchToInput(
     ...(s.size ? { sizes: s.size } : {}),
     ...(s.color ? { colors: s.color } : {}),
     ...(s.min !== undefined ? { minPaise: s.min * 100 } : {}),
-    ...(s.max !== undefined ? { maxPaise: s.max * 100 } : {}),
+    ...(s.max !== undefined && (s.min === undefined || s.max >= s.min)
+      ? { maxPaise: s.max * 100 }
+      : {}),
     ...(s.instock ? { inStock: true } : {}),
   };
 }

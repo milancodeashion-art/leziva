@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.is_catalog_admin(uuid) TO anon;

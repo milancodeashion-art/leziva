@@ -54,6 +54,7 @@ export const listProducts = createServerFn({ method: "GET" })
     if (data.colors?.length) args.p_colors = data.colors;
     if (data.minPaise !== undefined) args.p_min = data.minPaise;
     if (data.maxPaise !== undefined) args.p_max = data.maxPaise;
+    if (data.featured !== undefined) args.p_featured = data.featured;
     const { data: rows, error } = await sb.rpc("catalog_list", args);
     if (error) throw new Error("Could not load products");
     const list = (rows ?? []) as Row[];
@@ -115,7 +116,7 @@ export const getProduct = createServerFn({ method: "GET" })
     const { data: p } = await sb
       .from("products")
       .select(
-        "id, slug, name, description, fabric, care, price_paise, compare_at_paise, category:categories(slug, name), images:product_images(url, alt, sort_order), variants:product_variants(id, sku, size, color, color_hex, stock_available)",
+        "id, slug, name, short_description, description, fabric, care, seo_title, seo_description, price_paise, compare_at_paise, category:categories(slug, name), collections:collections(slug, name), images:product_images(url, alt, sort_order, is_primary, variant_id), variants:product_variants(id, sku, size, color, color_hex, stock_available, price_paise, compare_at_paise)",
       )
       .eq("slug", data.slug)
       .maybeSingle();

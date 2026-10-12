@@ -100,13 +100,98 @@ export type Database = {
         }
         Relationships: []
       }
+      cart_items: {
+        Row: {
+          cart_id: string
+          created_at: string
+          id: string
+          quantity: number
+          unit_price_seen_paise: number
+          updated_at: string
+          variant_id: string
+        }
+        Insert: {
+          cart_id: string
+          created_at?: string
+          id?: string
+          quantity: number
+          unit_price_seen_paise: number
+          updated_at?: string
+          variant_id: string
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          id?: string
+          quantity?: number
+          unit_price_seen_paise?: number
+          updated_at?: string
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carts: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          guest_token_hash: string | null
+          id: string
+          status: Database["public"]["Enums"]["cart_status"]
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          guest_token_hash?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["cart_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          guest_token_hash?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["cart_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           created_at: string
           description: string | null
           id: string
           image_url: string | null
+          is_published: boolean
           name: string
+          parent_id: string | null
           slug: string
           sort_order: number
         }
@@ -115,7 +200,9 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_published?: boolean
           name: string
+          parent_id?: string | null
           slug: string
           sort_order?: number
         }
@@ -124,11 +211,21 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_published?: boolean
           name?: string
+          parent_id?: string | null
           slug?: string
           sort_order?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "categories_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       collections: {
         Row: {
@@ -136,6 +233,7 @@ export type Database = {
           description: string | null
           id: string
           image_url: string | null
+          is_published: boolean
           name: string
           slug: string
           sort_order: number
@@ -145,6 +243,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_published?: boolean
           name: string
           slug: string
           sort_order?: number
@@ -154,6 +253,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string | null
+          is_published?: boolean
           name?: string
           slug?: string
           sort_order?: number
@@ -194,6 +294,47 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_movements: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          delta: number
+          id: number
+          note: string | null
+          reason: Database["public"]["Enums"]["inventory_reason"]
+          stock_after: number
+          variant_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          delta: number
+          id?: never
+          note?: string | null
+          reason: Database["public"]["Enums"]["inventory_reason"]
+          stock_after: number
+          variant_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          delta?: number
+          id?: never
+          note?: string | null
+          reason?: Database["public"]["Enums"]["inventory_reason"]
+          stock_after?: number
+          variant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
             referencedColumns: ["id"]
           },
         ]
@@ -259,23 +400,35 @@ export type Database = {
         Row: {
           alt: string
           id: string
+          is_primary: boolean
+          media_type: string
           product_id: string
           sort_order: number
+          storage_key: string | null
           url: string
+          variant_id: string | null
         }
         Insert: {
           alt: string
           id?: string
+          is_primary?: boolean
+          media_type?: string
           product_id: string
           sort_order?: number
+          storage_key?: string | null
           url: string
+          variant_id?: string | null
         }
         Update: {
           alt?: string
           id?: string
+          is_primary?: boolean
+          media_type?: string
           product_id?: string
           sort_order?: number
+          storage_key?: string | null
           url?: string
+          variant_id?: string | null
         }
         Relationships: [
           {
@@ -285,46 +438,90 @@ export type Database = {
             referencedRelation: "products"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "product_images_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "product_variants"
+            referencedColumns: ["id"]
+          },
         ]
       }
       product_variants: {
         Row: {
           color: string
           color_hex: string | null
+          compare_at_paise: number | null
+          created_at: string
+          height_mm: number | null
           id: string
+          image_id: string | null
           is_active: boolean
+          length_mm: number | null
+          low_stock_threshold: number
+          price_paise: number | null
           product_id: string
           size: string
           sku: string
           stock_available: number | null
           stock_on_hand: number
           stock_reserved: number
+          updated_at: string
+          weight_grams: number | null
+          width_mm: number | null
         }
         Insert: {
           color: string
           color_hex?: string | null
+          compare_at_paise?: number | null
+          created_at?: string
+          height_mm?: number | null
           id?: string
+          image_id?: string | null
           is_active?: boolean
+          length_mm?: number | null
+          low_stock_threshold?: number
+          price_paise?: number | null
           product_id: string
           size: string
           sku: string
           stock_available?: number | null
           stock_on_hand?: number
           stock_reserved?: number
+          updated_at?: string
+          weight_grams?: number | null
+          width_mm?: number | null
         }
         Update: {
           color?: string
           color_hex?: string | null
+          compare_at_paise?: number | null
+          created_at?: string
+          height_mm?: number | null
           id?: string
+          image_id?: string | null
           is_active?: boolean
+          length_mm?: number | null
+          low_stock_threshold?: number
+          price_paise?: number | null
           product_id?: string
           size?: string
           sku?: string
           stock_available?: number | null
           stock_on_hand?: number
           stock_reserved?: number
+          updated_at?: string
+          weight_grams?: number | null
+          width_mm?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "product_variants_image_id_fkey"
+            columns: ["image_id"]
+            isOneToOne: false
+            referencedRelation: "product_images"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "product_variants_product_id_fkey"
             columns: ["product_id"]
@@ -344,9 +541,15 @@ export type Database = {
           fabric: string | null
           fts: unknown
           id: string
+          is_featured: boolean
+          is_new_arrival: boolean
           name: string
           price_paise: number
+          published_at: string | null
           recommended_rank: number
+          seo_description: string | null
+          seo_title: string | null
+          short_description: string | null
           slug: string
           status: Database["public"]["Enums"]["product_status"]
           updated_at: string
@@ -360,9 +563,15 @@ export type Database = {
           fabric?: string | null
           fts?: unknown
           id?: string
+          is_featured?: boolean
+          is_new_arrival?: boolean
           name: string
           price_paise: number
+          published_at?: string | null
           recommended_rank?: number
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
           slug: string
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
@@ -376,9 +585,15 @@ export type Database = {
           fabric?: string | null
           fts?: unknown
           id?: string
+          is_featured?: boolean
+          is_new_arrival?: boolean
           name?: string
           price_paise?: number
+          published_at?: string | null
           recommended_rank?: number
+          seo_description?: string | null
+          seo_title?: string | null
+          short_description?: string | null
           slug?: string
           status?: Database["public"]["Enums"]["product_status"]
           updated_at?: string
@@ -509,6 +724,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _cart_find: {
+        Args: { _create: boolean; _guest_token: string }
+        Returns: string
+      }
+      _cart_summary: { Args: { _cart: string }; Returns: Json }
+      adjust_inventory: {
+        Args: {
+          _delta: number
+          _note?: string
+          _reason: Database["public"]["Enums"]["inventory_reason"]
+          _request_id?: string
+          _variant: string
+        }
+        Returns: number
+      }
       assign_role: {
         Args: {
           _request_id?: string
@@ -517,11 +747,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      cart_add: {
+        Args: { _guest_token: string; _qty: number; _variant: string }
+        Returns: Json
+      }
+      cart_clear: { Args: { _guest_token?: string }; Returns: Json }
+      cart_get: { Args: { _guest_token?: string }; Returns: Json }
+      cart_merge_guest: { Args: { _guest_token: string }; Returns: Json }
+      cart_remove: {
+        Args: { _guest_token: string; _variant: string }
+        Returns: Json
+      }
+      cart_set_quantity: {
+        Args: { _guest_token: string; _qty: number; _variant: string }
+        Returns: Json
+      }
       catalog_list: {
         Args: {
           p_category?: string
           p_collection?: string
           p_colors?: string[]
+          p_featured?: boolean
           p_in_stock?: boolean
           p_limit?: number
           p_max?: number
@@ -540,6 +786,8 @@ export type Database = {
           image_alt: string
           image_url: string
           in_stock: boolean
+          is_featured: boolean
+          is_new_arrival: boolean
           name: string
           price_paise: number
           sizes: string[]
@@ -559,6 +807,7 @@ export type Database = {
         Returns: boolean
       }
       health_ping: { Args: never; Returns: boolean }
+      is_catalog_admin: { Args: { _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       revoke_role: {
         Args: {
@@ -588,7 +837,16 @@ export type Database = {
         | "order_manager"
         | "support_agent"
         | "customer"
+      cart_status: "active" | "merged" | "converted" | "abandoned"
       deletion_status: "pending" | "in_review" | "completed" | "rejected"
+      inventory_reason:
+        | "initial"
+        | "restock"
+        | "correction"
+        | "damage"
+        | "return"
+        | "order"
+        | "order_cancel"
       product_status: "draft" | "published" | "archived"
     }
     CompositeTypes: {
@@ -725,7 +983,17 @@ export const Constants = {
         "support_agent",
         "customer",
       ],
+      cart_status: ["active", "merged", "converted", "abandoned"],
       deletion_status: ["pending", "in_review", "completed", "rejected"],
+      inventory_reason: [
+        "initial",
+        "restock",
+        "correction",
+        "damage",
+        "return",
+        "order",
+        "order_cancel",
+      ],
       product_status: ["draft", "published", "archived"],
     },
   },
