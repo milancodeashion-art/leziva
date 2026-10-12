@@ -23,10 +23,11 @@ function load() {
   return loading;
 }
 
-export async function openRazorpay(p: RazorpayParams, orderNumber: string) {
+export async function openRazorpay(p: RazorpayParams, orderNumber: string, onFailedAttempt?: (msg: string) => void) {
   await load();
   const Rz = (window as unknown as { Razorpay: RazorpayCtor }).Razorpay;
-  return new Promise<{ status: "success"; payload: Success } | { status: "dismissed" } | { status: "failed"; message: string }>(
+  // A failed attempt keeps the window open so the customer can retry; we resolve on success or close.
+  return new Promise<{ status: "success"; payload: Success } | { status: "dismissed" }>(
     (resolve) => {
       const rz = new Rz({
         key: p.keyId,
@@ -36,11 +37,11 @@ export async function openRazorpay(p: RazorpayParams, orderNumber: string) {
         name: "LEZIVA",
         description: `Order ${orderNumber}`,
         prefill: p.prefill,
-        theme: { color: getComputedStyle(document.documentElement).getPropertyValue("--primary-hex").trim() || undefined },
+        theme: { color: "#226192" }, // brand editorial blue (Razorpay needs a literal hex)
         handler: (payload: Success) => resolve({ status: "success", payload }),
         modal: { ondismiss: () => resolve({ status: "dismissed" }) },
       });
-      rz.on("payment.failed", (r) => resolve({ status: "failed", message: r.error?.description ?? "Payment failed." }));
+      rz.on("payment.failed", (r) => onFailedAttempt?.(r.error?.description ?? "Payment failed."));
       rz.open();
     },
   );
