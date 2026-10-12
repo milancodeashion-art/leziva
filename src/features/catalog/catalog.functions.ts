@@ -54,6 +54,7 @@ export const listProducts = createServerFn({ method: "GET" })
     if (data.colors?.length) args.p_colors = data.colors;
     if (data.minPaise !== undefined) args.p_min = data.minPaise;
     if (data.maxPaise !== undefined) args.p_max = data.maxPaise;
+    if (data.featured !== undefined) args.p_featured = data.featured;
     const { data: rows, error } = await sb.rpc("catalog_list", args);
     if (error) throw new Error("Could not load products");
     const list = (rows ?? []) as Row[];
