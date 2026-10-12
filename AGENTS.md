@@ -22,3 +22,5 @@
 - Full plan: docs/ARCHITECTURE.md; task list: roadmap.md.
 - Identity uses Lovable Cloud Auth (hashing, sessions, refresh rotation); app tables hold only profile data keyed by the auth user id.
 - Roles live only in `user_roles`; writes go exclusively through audited security-definer functions (`assign_role`/`revoke_role`) so privilege changes can't bypass checks.
+- The bag stores only variant ids + quantities on the device; prices and stock are always re-read server-side (`resolveCart`) so the client can never set prices.
+- Catalog listings go through the `catalog_list` SQL function with filters mirrored in URL search params, so filtered pages are shareable and prefetched by route loaders.
