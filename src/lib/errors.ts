@@ -27,8 +27,8 @@ const STATUS: Record<ErrorCode, number> = {
 export class AppError extends Error {
   readonly code: ErrorCode;
   readonly status: number;
-  readonly details?: Record<string, string>;
-  constructor(code: ErrorCode, message: string, details?: Record<string, string>) {
+  readonly details?: Record<string, string> | undefined;
+  constructor(code: ErrorCode, message: string, details?: Record<string, string> | undefined) {
     super(message);
     this.name = "AppError";
     this.code = code;
@@ -40,7 +40,7 @@ export class AppError extends Error {
 export type ApiSuccess<T> = { ok: true; data: T };
 export type ApiFailure = {
   ok: false;
-  error: { code: ErrorCode; message: string; details?: Record<string, string> };
+  error: { code: ErrorCode; message: string; details?: Record<string, string> | undefined };
 };
 export type ApiResult<T> = ApiSuccess<T> | ApiFailure;
 

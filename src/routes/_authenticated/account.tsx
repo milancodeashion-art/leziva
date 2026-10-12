@@ -48,7 +48,10 @@ function Account() {
     setBusy(true);
     const res = await reqDeletion({ data: {} });
     setBusy(false);
-    if (!res.ok) { toast.error(res.error.message); return; }
+    if (!res.ok) {
+      toast.error(res.error.message);
+      return;
+    }
     toast.success("Request received.");
     delQ.refetch();
   }
