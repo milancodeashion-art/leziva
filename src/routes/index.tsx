@@ -46,8 +46,8 @@ function Home() {
           </h1>
           <p className="mt-6 max-w-sm animate-rise text-muted-foreground">Handwoven sarees and easy, modern ethnic wear — made to be lived in.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link to="/shop/new-arrivals">Shop new arrivals</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/shop/sarees">Explore sarees</Link></Button>
+            <Button asChild size="lg"><Link to="/shop/$slug" params={{ slug: "new-arrivals" }}>Shop new arrivals</Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/shop/$slug" params={{ slug: "sarees" }}>Explore sarees</Link></Button>
           </div>
         </div>
       </section>
@@ -80,7 +80,7 @@ function Home() {
               <p className="eyebrow">Just in</p>
               <h2 id="new" className="mt-3 text-4xl md:text-5xl">New arrivals</h2>
             </div>
-            <Link to="/shop/new-arrivals" className="text-xs uppercase tracking-[0.18em] underline-offset-4 hover:underline">Shop all</Link>
+            <Link to="/shop/$slug" params={{ slug: "new-arrivals" }} className="text-xs uppercase tracking-[0.18em] underline-offset-4 hover:underline">Shop all</Link>
           </div>
           <div className="mt-10"><ProductGrid items={arrivals.items} /></div>
         </section>
@@ -95,7 +95,7 @@ function Home() {
             <p className="eyebrow">The festive edit</p>
             <h2 id="campaign" className="mt-3 text-4xl">Gold light, slow afternoons</h2>
             <p className="mt-4 text-sm text-muted-foreground">Zari, embroidery and silk for weddings, pujas and every celebration in between.</p>
-            <Button asChild variant="outline" className="mt-6"><Link to="/shop/festive">Discover festive</Link></Button>
+            <Button asChild variant="outline" className="mt-6"><Link to="/shop/$slug" params={{ slug: "festive" }}>Discover festive</Link></Button>
           </div>
         </div>
       </section>
