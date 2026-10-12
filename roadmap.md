@@ -19,6 +19,12 @@
 - [ ] Contact details, returns terms, full legal text — waits on owner
 - [ ] Best sellers section — waits on real order data
 
-## Phase 3 — Checkout (Razorpay)
+## Phase 3 — Catalog, inventory, cart, wishlist
+- [x] Variants/SKU pricing, inventory movements, admin catalog functions, REST /api/v1, search v2
+- [x] Persistent cart (account + guest cookie) with merge on sign-in (docs/PHASE3_CATALOG_CART.md)
+- [ ] Admin dashboard UI + image uploads — later phase
+- [ ] Real catalogue — waits on owner
+
+## Phase 4 — Checkout (Razorpay)
 ## Phase 3 — Shipping (Velocity) & order tracking
 ## Phase 4 — Emails, jobs, admin dashboard, launch hardening
