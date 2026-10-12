@@ -36,12 +36,12 @@ function ResetPassword() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const pw = String(new FormData(e.currentTarget).get("password") ?? "");
-    if (pw.length < 10 || pw.length > 128) return toast.error("Use 10–128 characters.");
+    if (pw.length < 10 || pw.length > 128) { toast.error("Use 10–128 characters."); return; }
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: pw });
     if (error) {
       setBusy(false);
-      return toast.error(error.message);
+      { toast.error(error.message); return; }
     }
     // Invalidate every other session after a password change.
     await supabase.auth.signOut({ scope: "others" });

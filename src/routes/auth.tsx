@@ -43,12 +43,12 @@ function AuthPage() {
     setNotice(null);
     const form = new FormData(e.currentTarget);
     const email = emailSchema.safeParse(form.get("email"));
-    if (!email.success) return toast.error("Enter a valid email address.");
+    if (!email.success) { toast.error("Enter a valid email address."); return; }
     const action = mode === "signin" ? "login" : mode === "signup" ? "register" : "password_reset";
     setBusy(true);
     try {
       const guard = await guardAuthAttempt({ data: { action, email: email.data } });
-      if (!guard.ok) return toast.error(guard.error.message);
+      if (!guard.ok) { toast.error(guard.error.message); return; }
 
       if (mode === "forgot") {
         await supabase.auth.resetPasswordForEmail(email.data, {
@@ -59,7 +59,7 @@ function AuthPage() {
         return;
       }
       const pw = passwordSchema.safeParse(form.get("password"));
-      if (!pw.success) return toast.error(pw.error.issues[0]?.message ?? "Invalid password");
+      if (!pw.success) { toast.error(pw.error.issues[0]?.message ?? "Invalid password"); return; }
 
       if (mode === "signup") {
         const name = String(form.get("name") ?? "")
@@ -73,7 +73,7 @@ function AuthPage() {
             data: { display_name: name || null },
           },
         });
-        if (error) return toast.error(error.message);
+        if (error) { toast.error(error.message); return; }
         setNotice("Check your inbox to verify your email, then sign in.");
         setMode("signin");
         return;
@@ -82,7 +82,7 @@ function AuthPage() {
         email: email.data,
         password: pw.data,
       });
-      if (error) return toast.error("Email or password is incorrect, or email not yet verified.");
+      if (error) { toast.error("Email or password is incorrect, or email not yet verified."); return; }
       navigate({ to: safeNext(next) });
     } finally {
       setBusy(false);
@@ -93,7 +93,7 @@ function AuthPage() {
     const result = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
-    if (result.error) return toast.error("Google sign-in failed.");
+    if (result.error) { toast.error("Google sign-in failed."); return; }
     if (result.redirected) return;
     navigate({ to: safeNext(next) });
   }
