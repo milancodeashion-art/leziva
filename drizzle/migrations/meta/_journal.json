@@ -22,6 +22,20 @@
       "when": 1791793114499,
       "tag": "0002_seed_sample_catalog",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791794319472,
+      "tag": "0003_phase3_catalog_inventory_cart",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791794340426,
+      "tag": "0004_grant_is_catalog_admin_anon",
+      "breakpoints": true
     }
   ]
 }
