@@ -20,7 +20,11 @@ export function AccountShell({ title, children }: { title: string; children: Rea
           <ul className="flex gap-5 overflow-x-auto text-sm md:flex-col md:gap-3">
             {links.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} activeOptions={{ exact: true }} className="whitespace-nowrap data-[status=active]:text-primary data-[status=active]:underline underline-offset-4">
+                <Link
+                  to={l.to}
+                  activeOptions={{ exact: true }}
+                  className="whitespace-nowrap data-[status=active]:text-primary data-[status=active]:underline underline-offset-4"
+                >
                   {l.label}
                 </Link>
               </li>

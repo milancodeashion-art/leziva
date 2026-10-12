@@ -9,7 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const search = z.object({ next: z.string().optional(), mode: z.enum(["signin", "signup", "forgot"]).optional().catch(undefined) });
+const search = z.object({
+  next: z.string().optional(),
+  mode: z.enum(["signin", "signup", "forgot"]).optional().catch(undefined),
+});
 const safeNext = (n?: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/account");
 
 export const Route = createFileRoute("/auth")({

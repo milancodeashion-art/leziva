@@ -5,7 +5,8 @@ import { SITE } from "@/config/site";
 import { useCart } from "@/features/cart/cart-context";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
-const iconBtn = "relative grid size-10 place-items-center rounded-full transition hover:bg-secondary";
+const iconBtn =
+  "relative grid size-10 place-items-center rounded-full transition hover:bg-secondary";
 
 export function SiteHeader() {
   const cart = useCart();
@@ -15,7 +16,11 @@ export function SiteHeader() {
     <>
       {SITE.announcement.enabled && (
         <div className="bg-surface-ink px-4 py-2 text-center text-[0.7rem] uppercase tracking-[0.22em] text-surface-ink-foreground">
-          <Link to="/shop/$slug" params={{ slug: SITE.announcement.slug }} className="block truncate hover:underline">
+          <Link
+            to="/shop/$slug"
+            params={{ slug: SITE.announcement.slug }}
+            className="block truncate hover:underline"
+          >
             {SITE.announcement.text}
           </Link>
         </div>
@@ -63,7 +68,12 @@ export function SiteHeader() {
             <Link to="/wishlist" className={`${iconBtn} hidden sm:grid`} aria-label="Wishlist">
               <Heart className="size-5" strokeWidth={1.5} />
             </Link>
-            <button type="button" className={iconBtn} onClick={() => cart.setOpen(true)} aria-label={`Shopping bag, ${cart.count} items`}>
+            <button
+              type="button"
+              className={iconBtn}
+              onClick={() => cart.setOpen(true)}
+              aria-label={`Shopping bag, ${cart.count} items`}
+            >
               <ShoppingBag className="size-5" strokeWidth={1.5} />
               {cart.count > 0 && (
                 <span className="absolute right-0.5 top-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[0.6rem] leading-4 text-primary-foreground">
@@ -82,18 +92,44 @@ export function SiteHeader() {
           </SheetHeader>
           <nav aria-label="Mobile" className="mt-8">
             <ul className="space-y-1">
-              {[...SITE.mainNav, { label: "Co-ord Sets", slug: "co-ord-sets" }, { label: "Festive", slug: "festive" }].map((n) => (
+              {[
+                ...SITE.mainNav,
+                { label: "Co-ord Sets", slug: "co-ord-sets" },
+                { label: "Festive", slug: "festive" },
+              ].map((n) => (
                 <li key={n.label}>
-                  <ShopLink slug={n.slug} onClick={() => setMenuOpen(false)} className="block py-3 font-display text-2xl">
+                  <ShopLink
+                    slug={n.slug}
+                    onClick={() => setMenuOpen(false)}
+                    className="block py-3 font-display text-2xl"
+                  >
                     {n.label}
                   </ShopLink>
                 </li>
               ))}
             </ul>
             <div className="mt-8 space-y-3 border-t pt-6 text-sm uppercase tracking-[0.16em]">
-              <Link to="/search" onClick={() => setMenuOpen(false)} className="flex items-center gap-3"><Search className="size-4" /> Search</Link>
-              <Link to="/account" onClick={() => setMenuOpen(false)} className="flex items-center gap-3"><User className="size-4" /> Account</Link>
-              <Link to="/wishlist" onClick={() => setMenuOpen(false)} className="flex items-center gap-3"><Heart className="size-4" /> Wishlist</Link>
+              <Link
+                to="/search"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3"
+              >
+                <Search className="size-4" /> Search
+              </Link>
+              <Link
+                to="/account"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3"
+              >
+                <User className="size-4" /> Account
+              </Link>
+              <Link
+                to="/wishlist"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center gap-3"
+              >
+                <Heart className="size-4" /> Wishlist
+              </Link>
             </div>
           </nav>
         </SheetContent>
@@ -102,10 +138,24 @@ export function SiteHeader() {
   );
 }
 
-export function ShopLink({ slug, className, children, onClick }: { slug: string | null; className?: string; children: React.ReactNode; onClick?: () => void }) {
+export function ShopLink({
+  slug,
+  className,
+  children,
+  onClick,
+}: {
+  slug: string | null;
+  className?: string;
+  children: React.ReactNode;
+  onClick?: () => void;
+}) {
   return slug ? (
-    <Link to="/shop/$slug" params={{ slug }} className={className} onClick={onClick}>{children}</Link>
+    <Link to="/shop/$slug" params={{ slug }} className={className} onClick={onClick}>
+      {children}
+    </Link>
   ) : (
-    <Link to="/shop" activeOptions={{ exact: true }} className={className} onClick={onClick}>{children}</Link>
+    <Link to="/shop" activeOptions={{ exact: true }} className={className} onClick={onClick}>
+      {children}
+    </Link>
   );
 }

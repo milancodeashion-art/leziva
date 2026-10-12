@@ -28,20 +28,46 @@ function CartPage() {
     <main className="mx-auto max-w-content px-4 py-12 md:px-10">
       <h1 className="text-5xl">Your bag</h1>
       {empty ? (
-        <EmptyState title="Your bag is empty" body="Discover sarees, kurtis and dresses made with care." action={<Button asChild variant="outline"><Link to="/shop">Start shopping</Link></Button>} />
+        <EmptyState
+          title="Your bag is empty"
+          body="Discover sarees, kurtis and dresses made with care."
+          action={
+            <Button asChild variant="outline">
+              <Link to="/shop">Start shopping</Link>
+            </Button>
+          }
+        />
       ) : (
         <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <section className="lg:col-span-8" aria-label="Bag items"><CartLines /></section>
+          <section className="lg:col-span-8" aria-label="Bag items">
+            <CartLines />
+          </section>
           <aside className="h-fit border bg-card p-6 lg:col-span-4">
             <h2 className="text-2xl">Summary</h2>
             <dl className="mt-6 space-y-3 text-sm">
-              <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-medium">{data ? formatINR(data.subtotalPaise) : "—"}</dd></div>
-              <div className="flex justify-between text-muted-foreground"><dt>Shipping</dt><dd>At checkout</dd></div>
+              <div className="flex justify-between">
+                <dt>Subtotal</dt>
+                <dd className="font-medium">{data ? formatINR(data.subtotalPaise) : "—"}</dd>
+              </div>
+              <div className="flex justify-between text-muted-foreground">
+                <dt>Shipping</dt>
+                <dd>At checkout</dd>
+              </div>
             </dl>
-            <p className="mt-6 text-xs text-muted-foreground">Coupon codes can be applied at checkout.</p>
-            <Button size="lg" className="mt-6 w-full" disabled title="Checkout opens soon">Checkout — coming soon</Button>
-            {blocked && <p className="mt-3 text-xs text-destructive">Some items need attention before checkout.</p>}
-            <Button asChild variant="ghost" className="mt-2 w-full"><Link to="/shop">Continue shopping</Link></Button>
+            <p className="mt-6 text-xs text-muted-foreground">
+              Coupon codes can be applied at checkout.
+            </p>
+            <Button size="lg" className="mt-6 w-full" disabled title="Checkout opens soon">
+              Checkout — coming soon
+            </Button>
+            {blocked && (
+              <p className="mt-3 text-xs text-destructive">
+                Some items need attention before checkout.
+              </p>
+            )}
+            <Button asChild variant="ghost" className="mt-2 w-full">
+              <Link to="/shop">Continue shopping</Link>
+            </Button>
           </aside>
         </div>
       )}

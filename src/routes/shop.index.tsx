@@ -14,9 +14,15 @@ export const Route = createFileRoute("/shop/")({
   head: () => ({
     meta: [
       { title: "Shop all — LEZIVA" },
-      { name: "description", content: "Shop sarees, dresses, kurtis, co-ord sets and festive wear from LEZIVA." },
+      {
+        name: "description",
+        content: "Shop sarees, dresses, kurtis, co-ord sets and festive wear from LEZIVA.",
+      },
       { property: "og:title", content: "Shop all — LEZIVA" },
-      { property: "og:description", content: "Sarees, dresses, kurtis, co-ord sets and festive wear." },
+      {
+        property: "og:description",
+        content: "Sarees, dresses, kurtis, co-ord sets and festive wear.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

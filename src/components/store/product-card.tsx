@@ -6,7 +6,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Price } from "./price";
 
-export function WishlistButton({ productId, name, className }: { productId: string; name: string; className?: string }) {
+export function WishlistButton({
+  productId,
+  name,
+  className,
+}: {
+  productId: string;
+  name: string;
+  className?: string;
+}) {
   const w = useWishlist();
   const on = w.has(productId);
   return (
@@ -23,7 +31,10 @@ export function WishlistButton({ productId, name, className }: { productId: stri
         className,
       )}
     >
-      <Heart className={cn("size-[18px] transition", on && "fill-accent text-accent")} strokeWidth={1.5} />
+      <Heart
+        className={cn("size-[18px] transition", on && "fill-accent text-accent")}
+        strokeWidth={1.5}
+      />
     </button>
   );
 }
@@ -31,7 +42,11 @@ export function WishlistButton({ productId, name, className }: { productId: stri
 export function ProductCard({ p, eager }: { p: ProductSummary; eager?: boolean }) {
   return (
     <article className="group relative">
-      <Link to="/products/$slug" params={{ slug: p.slug }} className="block focus-visible:outline-offset-4">
+      <Link
+        to="/products/$slug"
+        params={{ slug: p.slug }}
+        className="block focus-visible:outline-offset-4"
+      >
         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
           {p.imageUrl && (
             <img
@@ -53,9 +68,16 @@ export function ProductCard({ p, eager }: { p: ProductSummary; eager?: boolean }
           <h3 className="font-display text-lg leading-tight">{p.name}</h3>
           <Price price={p.pricePaise} compareAt={p.compareAtPaise} />
           {p.colors.length > 0 && (
-            <div className="flex items-center gap-1.5 pt-1" aria-label={`Colours: ${p.colors.map((c) => c.name).join(", ")}`}>
+            <div
+              className="flex items-center gap-1.5 pt-1"
+              aria-label={`Colours: ${p.colors.map((c) => c.name).join(", ")}`}
+            >
               {p.colors.slice(0, 4).map((c) => (
-                <span key={c.name} className="size-3 rounded-full border border-foreground/20" style={{ backgroundColor: c.hex ?? undefined }} />
+                <span
+                  key={c.name}
+                  className="size-3 rounded-full border border-foreground/20"
+                  style={{ backgroundColor: c.hex ?? undefined }}
+                />
               ))}
             </div>
           )}
@@ -76,7 +98,13 @@ export function ProductCardSkeleton() {
   );
 }
 
-export function ProductGrid({ items, eagerCount = 0 }: { items: ProductSummary[]; eagerCount?: number }) {
+export function ProductGrid({
+  items,
+  eagerCount = 0,
+}: {
+  items: ProductSummary[];
+  eagerCount?: number;
+}) {
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:gap-y-14">
       {items.map((p, i) => (

@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import { listInputSchema, type ProductSummary } from "./schemas";
 
@@ -40,7 +41,7 @@ export const listProducts = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => listInputSchema.parse(d))
   .handler(async ({ data }) => {
     const sb = await db();
-    const args: Parameters<typeof sb.rpc<"catalog_list">>[1] = {
+    const args: Database["public"]["Functions"]["catalog_list"]["Args"] = {
       p_in_stock: data.inStock ?? false,
       p_sort: data.sort,
       p_limit: data.pageSize,
@@ -56,7 +57,12 @@ export const listProducts = createServerFn({ method: "GET" })
     const { data: rows, error } = await sb.rpc("catalog_list", args);
     if (error) throw new Error("Could not load products");
     const list = (rows ?? []) as Row[];
-    return { items: list.map(toSummary), total: Number(list[0]?.total_count ?? 0), page: data.page, pageSize: data.pageSize };
+    return {
+      items: list.map(toSummary),
+      total: Number(list[0]?.total_count ?? 0),
+      page: data.page,
+      pageSize: data.pageSize,
+    };
   });
 
 /** Resolves a /shop/:slug to a category or collection. */
@@ -75,12 +81,19 @@ export const getListingContext = createServerFn({ method: "GET" })
 
 export const getFacets = createServerFn({ method: "GET" }).handler(async () => {
   const sb = await db();
-  const { data } = await sb.from("product_variants").select("size, color, color_hex").eq("is_active", true);
+  const { data } = await sb
+    .from("product_variants")
+    .select("size, color, color_hex")
+    .eq("is_active", true);
   const order = ["Free Size", "XS", "S", "M", "L", "XL", "XXL"];
-  const sizes = [...new Set((data ?? []).map((v) => v.size))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const sizes = [...new Set((data ?? []).map((v) => v.size))].sort(
+    (a, b) => order.indexOf(a) - order.indexOf(b),
+  );
   const colorMap = new Map<string, string | null>();
   for (const v of data ?? []) if (!colorMap.has(v.color)) colorMap.set(v.color, v.color_hex);
-  const colors = [...colorMap].map(([name, hex]) => ({ name, hex })).sort((a, b) => a.name.localeCompare(b.name));
+  const colors = [...colorMap]
+    .map(([name, hex]) => ({ name, hex }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return { sizes, colors };
 });
 
@@ -94,7 +107,9 @@ export const getNavigation = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const getProduct = createServerFn({ method: "GET" })
-  .inputValidator((d: unknown) => z.object({ slug: z.string().regex(/^[a-z0-9-]{1,100}$/) }).parse(d))
+  .inputValidator((d: unknown) =>
+    z.object({ slug: z.string().regex(/^[a-z0-9-]{1,100}$/) }).parse(d),
+  )
   .handler(async ({ data }) => {
     const sb = await db();
     const { data: p } = await sb

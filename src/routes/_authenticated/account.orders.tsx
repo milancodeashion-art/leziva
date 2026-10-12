@@ -17,7 +17,15 @@ export const Route = createFileRoute("/_authenticated/account/orders")({
   component: () => (
     <AccountShell title="Orders">
       {/* Orders are created once checkout is live; there is nothing to list until then. */}
-      <EmptyState title="No orders yet" body="When you place an order, it will appear here with its status and tracking." action={<Button asChild variant="outline"><Link to="/shop">Start shopping</Link></Button>} />
+      <EmptyState
+        title="No orders yet"
+        body="When you place an order, it will appear here with its status and tracking."
+        action={
+          <Button asChild variant="outline">
+            <Link to="/shop">Start shopping</Link>
+          </Button>
+        }
+      />
     </AccountShell>
   ),
 });
