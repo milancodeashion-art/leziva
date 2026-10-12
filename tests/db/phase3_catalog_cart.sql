@@ -1,6 +1,6 @@
--- Phase 3 database tests. Runs inside one transaction and ROLLS BACK, so no data is kept.
--- Run: psql -v ON_ERROR_STOP=1 -f tests/db/phase3_catalog_cart.sql
-\set QUIET on
+-- Phase 3 database tests. Runs in one transaction and always ends by raising an
+-- exception that lists PASS/FAIL results, so every fixture is rolled back.
+-- Run with a privileged connection (e.g. the Cloud SQL runner).
 BEGIN;
 
 -- Fixtures (as the migration owner)
@@ -146,7 +146,7 @@ SELECT pg_temp.act('00000000-0000-4000-a000-000000000001');
 SELECT pg_temp.ok('archived product hidden from wishlist join', NOT EXISTS (SELECT 1 FROM wishlist_items w JOIN products p ON p.id = w.product_id));
 RESET ROLE;
 
-\set QUIET off
-SELECT name, CASE WHEN passed THEN 'PASS' ELSE 'FAIL' END AS result FROM t_results;
-SELECT count(*) FILTER (WHERE passed) AS passed, count(*) FILTER (WHERE NOT passed) AS failed FROM t_results;
-ROLLBACK;
+DO $$ DECLARE s text; BEGIN
+  SELECT string_agg(CASE WHEN passed THEN 'PASS ' ELSE 'FAIL ' END || name, E'\n') || E'\nTOTAL passed=' || count(*) FILTER (WHERE passed) || ' failed=' || count(*) FILTER (WHERE NOT passed) INTO s FROM t_results;
+  RAISE EXCEPTION E'TEST RESULTS (rolled back)\n%', s;
+END $$;
