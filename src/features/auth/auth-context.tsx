@@ -18,7 +18,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         qc.removeQueries({ queryKey: ["addresses"] });
       }
     });
-    supabase.auth.getSession().then(({ data }) => setState({ session: data.session, loading: false }));
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setState({ session: data.session, loading: false }));
     return () => sub.subscription.unsubscribe();
   }, [qc]);
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>;

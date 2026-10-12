@@ -24,7 +24,9 @@ export function useWishlist() {
     onMutate: async (v) => {
       const key = ["wishlist", "ids", session?.user.id];
       const prev = qc.getQueryData<string[]>(key);
-      qc.setQueryData<string[]>(key, (old = []) => (v.wishlisted ? [...old, v.productId] : old.filter((i) => i !== v.productId)));
+      qc.setQueryData<string[]>(key, (old = []) =>
+        v.wishlisted ? [...old, v.productId] : old.filter((i) => i !== v.productId),
+      );
       return { prev, key };
     },
     onSuccess: (res, v, ctx) => {

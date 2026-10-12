@@ -20,13 +20,24 @@ export const listAddresses = createServerFn({ method: "GET" })
 
 export const saveAddress = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => addressSchema.extend({ id: z.string().uuid().optional() }).parse(d))
+  .inputValidator((d: unknown) =>
+    addressSchema.extend({ id: z.string().uuid().optional() }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     const sb = context.supabase;
-    const { count } = await sb.from("addresses").select("id", { count: "exact", head: true }).eq("user_id", context.userId);
-    if (!data.id && (count ?? 0) >= 10) return toFailure(new AppError("VALIDATION_ERROR", "You can save up to 10 addresses."));
+    const { count } = await sb
+      .from("addresses")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", context.userId);
+    if (!data.id && (count ?? 0) >= 10)
+      return toFailure(new AppError("VALIDATION_ERROR", "You can save up to 10 addresses."));
     const makeDefault = data.isDefault || (count ?? 0) === 0;
-    if (makeDefault) await sb.from("addresses").update({ is_default: false }).eq("user_id", context.userId).eq("is_default", true);
+    if (makeDefault)
+      await sb
+        .from("addresses")
+        .update({ is_default: false })
+        .eq("user_id", context.userId)
+        .eq("is_default", true);
     const row = {
       user_id: context.userId,
       full_name: data.fullName,
@@ -41,7 +52,8 @@ export const saveAddress = createServerFn({ method: "POST" })
     const { error } = data.id
       ? await sb.from("addresses").update(row).eq("id", data.id).eq("user_id", context.userId)
       : await sb.from("addresses").insert(row);
-    if (error) return toFailure(new AppError("VALIDATION_ERROR", "Please check the address details."));
+    if (error)
+      return toFailure(new AppError("VALIDATION_ERROR", "Please check the address details."));
     return ok(true);
   });
 
@@ -49,7 +61,11 @@ export const deleteAddress = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("addresses").delete().eq("id", data.id).eq("user_id", context.userId);
+    const { error } = await context.supabase
+      .from("addresses")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) return toFailure(new AppError("INTERNAL_ERROR", "Could not remove address."));
     return ok(true);
   });

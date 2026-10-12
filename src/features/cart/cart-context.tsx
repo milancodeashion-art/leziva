@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { MAX_QTY_PER_LINE } from "./cart.functions";
 
 export type CartItem = { variantId: string; qty: number };
@@ -22,7 +30,10 @@ function read(): CartItem[] {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]");
     if (!Array.isArray(raw)) return [];
     return raw
-      .filter((i) => typeof i?.variantId === "string" && UUID.test(i.variantId) && Number.isInteger(i.qty))
+      .filter(
+        (i) =>
+          typeof i?.variantId === "string" && UUID.test(i.variantId) && Number.isInteger(i.qty),
+      )
       .map((i) => ({ variantId: i.variantId, qty: Math.min(Math.max(1, i.qty), MAX_QTY_PER_LINE) }))
       .slice(0, 30);
   } catch {
@@ -54,17 +65,36 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback((variantId: string, qty = 1) => {
     setItems((prev) => {
       const found = prev.find((i) => i.variantId === variantId);
-      if (found) return prev.map((i) => (i.variantId === variantId ? { ...i, qty: Math.min(i.qty + qty, MAX_QTY_PER_LINE) } : i));
+      if (found)
+        return prev.map((i) =>
+          i.variantId === variantId ? { ...i, qty: Math.min(i.qty + qty, MAX_QTY_PER_LINE) } : i,
+        );
       return [...prev, { variantId, qty: Math.min(qty, MAX_QTY_PER_LINE) }].slice(0, 30);
     });
   }, []);
   const setQty = useCallback((variantId: string, qty: number) => {
-    setItems((prev) => prev.map((i) => (i.variantId === variantId ? { ...i, qty: Math.min(Math.max(1, qty), MAX_QTY_PER_LINE) } : i)));
+    setItems((prev) =>
+      prev.map((i) =>
+        i.variantId === variantId ? { ...i, qty: Math.min(Math.max(1, qty), MAX_QTY_PER_LINE) } : i,
+      ),
+    );
   }, []);
-  const remove = useCallback((variantId: string) => setItems((prev) => prev.filter((i) => i.variantId !== variantId)), []);
+  const remove = useCallback(
+    (variantId: string) => setItems((prev) => prev.filter((i) => i.variantId !== variantId)),
+    [],
+  );
 
   const value = useMemo(
-    () => ({ items, count: items.reduce((s, i) => s + i.qty, 0), hydrated, open, setOpen, add, setQty, remove }),
+    () => ({
+      items,
+      count: items.reduce((s, i) => s + i.qty, 0),
+      hydrated,
+      open,
+      setOpen,
+      add,
+      setQty,
+      remove,
+    }),
     [items, hydrated, open, add, setQty, remove],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

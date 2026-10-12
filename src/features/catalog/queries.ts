@@ -1,5 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getFacets, getListingContext, getNavigation, getProduct, listProducts } from "./catalog.functions";
+import {
+  getFacets,
+  getListingContext,
+  getNavigation,
+  getProduct,
+  listProducts,
+} from "./catalog.functions";
 import type { ListInput, ListingSearch } from "./schemas";
 
 export const navigationQuery = () =>
@@ -9,13 +15,25 @@ export const facetsQuery = () =>
   queryOptions({ queryKey: ["facets"], queryFn: () => getFacets(), staleTime: 5 * 60_000 });
 
 export const productsQuery = (input: ListInput) =>
-  queryOptions({ queryKey: ["products", input], queryFn: () => listProducts({ data: input }), staleTime: 60_000 });
+  queryOptions({
+    queryKey: ["products", input],
+    queryFn: () => listProducts({ data: input }),
+    staleTime: 60_000,
+  });
 
 export const listingContextQuery = (slug: string) =>
-  queryOptions({ queryKey: ["listing-ctx", slug], queryFn: () => getListingContext({ data: { slug } }), staleTime: 5 * 60_000 });
+  queryOptions({
+    queryKey: ["listing-ctx", slug],
+    queryFn: () => getListingContext({ data: { slug } }),
+    staleTime: 5 * 60_000,
+  });
 
 export const productQuery = (slug: string) =>
-  queryOptions({ queryKey: ["product", slug], queryFn: () => getProduct({ data: { slug } }), staleTime: 60_000 });
+  queryOptions({
+    queryKey: ["product", slug],
+    queryFn: () => getProduct({ data: { slug } }),
+    staleTime: 60_000,
+  });
 
 export function searchToInput(
   s: ListingSearch,

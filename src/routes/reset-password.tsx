@@ -56,7 +56,7 @@ function ResetPassword() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
+    <main className="flex min-h-[70vh] items-center justify-center bg-background px-6">
       <div className="w-full max-w-sm">
         <Link to="/" className="wordmark block text-center text-2xl">
           LEZIVA

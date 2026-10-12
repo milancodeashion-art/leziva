@@ -14,7 +14,10 @@ const csv = z
   .optional()
   .transform((v) => {
     if (!v) return undefined;
-    const arr = (Array.isArray(v) ? v : v.split(",")).map((s) => s.trim()).filter(Boolean).slice(0, 12);
+    const arr = (Array.isArray(v) ? v : v.split(","))
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 12);
     const uniq = [...new Set(arr.map((s) => s.slice(0, 40)))];
     return uniq.length ? uniq : undefined;
   });
@@ -34,8 +37,14 @@ export const listingSearchSchema = z.object({
 export type ListingSearch = z.infer<typeof listingSearchSchema>;
 
 export const listInputSchema = z.object({
-  category: z.string().regex(/^[a-z0-9-]{1,60}$/).optional(),
-  collection: z.string().regex(/^[a-z0-9-]{1,60}$/).optional(),
+  category: z
+    .string()
+    .regex(/^[a-z0-9-]{1,60}$/)
+    .optional(),
+  collection: z
+    .string()
+    .regex(/^[a-z0-9-]{1,60}$/)
+    .optional(),
   q: z.string().trim().max(100).optional(),
   sizes: z.array(z.string().max(40)).max(12).optional(),
   colors: z.array(z.string().max(40)).max(12).optional(),

@@ -24,7 +24,9 @@ export const Route = createFileRoute("/pages/$slug")({
   notFoundComponent: () => (
     <main className="mx-auto max-w-md py-32 text-center">
       <h1 className="text-4xl">Page not found</h1>
-      <Link to="/" className="mt-6 inline-block underline">Go home</Link>
+      <Link to="/" className="mt-6 inline-block underline">
+        Go home
+      </Link>
     </main>
   ),
   component: InfoPageView,

@@ -24,16 +24,45 @@ export const Route = createFileRoute("/_authenticated/wishlist")({
 function Wishlist() {
   const { session } = useSession();
   const fetchList = useServerFn(getWishlist);
-  const q = useQuery({ queryKey: ["wishlist", "items", session?.user.id], queryFn: () => fetchList(), enabled: !!session });
+  const q = useQuery({
+    queryKey: ["wishlist", "items", session?.user.id],
+    queryFn: () => fetchList(),
+    enabled: !!session,
+  });
   return (
     <main className="mx-auto max-w-wide px-4 py-12 md:px-10">
       <p className="eyebrow">Saved</p>
       <h1 className="mt-3 text-5xl">Wishlist</h1>
       <div className="mt-10">
-        {q.isError ? <ErrorState onRetry={() => q.refetch()} />
-          : !q.data ? <div className="grid grid-cols-2 gap-6 md:grid-cols-3">{[0, 1, 2].map((i) => <ProductCardSkeleton key={i} />)}</div>
-          : q.data.length === 0 ? <EmptyState title="Nothing saved yet" body="Tap the heart on any piece to keep it here." action={<Button asChild variant="outline"><Link to="/shop">Explore the collection</Link></Button>} />
-          : <ProductGrid items={q.data.map((p) => ({ ...p, hoverImageUrl: null, colors: [], sizes: [], inStock: true }))} />}
+        {q.isError ? (
+          <ErrorState onRetry={() => q.refetch()} />
+        ) : !q.data ? (
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : q.data.length === 0 ? (
+          <EmptyState
+            title="Nothing saved yet"
+            body="Tap the heart on any piece to keep it here."
+            action={
+              <Button asChild variant="outline">
+                <Link to="/shop">Explore the collection</Link>
+              </Button>
+            }
+          />
+        ) : (
+          <ProductGrid
+            items={q.data.map((p) => ({
+              ...p,
+              hoverImageUrl: null,
+              colors: [],
+              sizes: [],
+              inStock: true,
+            }))}
+          />
+        )}
       </div>
     </main>
   );

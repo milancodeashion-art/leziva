@@ -9,7 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const search = z.object({ next: z.string().optional() });
+const search = z.object({
+  next: z.string().optional(),
+  mode: z.enum(["signin", "signup", "forgot"]).optional().catch(undefined),
+});
 const safeNext = (n?: string) => (n && n.startsWith("/") && !n.startsWith("//") ? n : "/account");
 
 export const Route = createFileRoute("/auth")({
@@ -32,9 +35,9 @@ const emailSchema = z.string().trim().toLowerCase().email().max(254);
 const passwordSchema = z.string().min(10, "Use at least 10 characters").max(128);
 
 function AuthPage() {
-  const { next } = Route.useSearch();
+  const { next, mode: initialMode } = Route.useSearch();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<Mode>("signin");
+  const [mode, setMode] = useState<Mode>(initialMode ?? "signin");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -124,7 +127,7 @@ function AuthPage() {
         : "Reset password";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 py-16">
+    <main className="flex min-h-[70vh] items-center justify-center bg-background px-6 py-16">
       <div className="w-full max-w-sm">
         <Link to="/" className="wordmark block text-center text-2xl">
           LEZIVA

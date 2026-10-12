@@ -1,7 +1,12 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Listing } from "@/components/store/listing";
-import { facetsQuery, listingContextQuery, productsQuery, searchToInput } from "@/features/catalog/queries";
+import {
+  facetsQuery,
+  listingContextQuery,
+  productsQuery,
+  searchToInput,
+} from "@/features/catalog/queries";
 import { listingSearchSchema } from "@/features/catalog/schemas";
 
 export const Route = createFileRoute("/shop/$slug")({
@@ -35,7 +40,9 @@ export const Route = createFileRoute("/shop/$slug")({
   notFoundComponent: () => (
     <main className="mx-auto max-w-md py-32 text-center">
       <h1 className="text-4xl">Collection not found</h1>
-      <a href="/shop" className="mt-6 inline-block underline">Shop all</a>
+      <a href="/shop" className="mt-6 inline-block underline">
+        Shop all
+      </a>
     </main>
   ),
   component: CategoryPage,

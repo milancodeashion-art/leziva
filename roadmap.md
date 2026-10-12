@@ -12,6 +12,13 @@
 - [ ] First super admin — waits on owner signing up (bootstrap steps in docs)
 - [ ] Branded auth emails — waits on a sender domain
 
-## Phase 2 — Catalog, cart & checkout (Razorpay)
+## Phase 2 — Storefront
+- [x] Catalog schema + sample catalogue (9 products), listing with filters/sort/pagination in URL, product page, search
+- [x] Header, mobile menu, footer, bag drawer + bag page, wishlist, addresses, orders (empty until checkout), info pages, newsletter
+- [ ] Real product catalogue + photography — waits on owner
+- [ ] Contact details, returns terms, full legal text — waits on owner
+- [ ] Best sellers section — waits on real order data
+
+## Phase 3 — Checkout (Razorpay)
 ## Phase 3 — Shipping (Velocity) & order tracking
 ## Phase 4 — Emails, jobs, admin dashboard, launch hardening

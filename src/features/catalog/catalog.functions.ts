@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { Database } from "@/integrations/supabase/types";
 import { z } from "zod";
 import { listInputSchema, type ProductSummary } from "./schemas";
 
@@ -40,22 +41,28 @@ export const listProducts = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => listInputSchema.parse(d))
   .handler(async ({ data }) => {
     const sb = await db();
-    const { data: rows, error } = await sb.rpc("catalog_list", {
-      p_category: data.category ?? undefined,
-      p_collection: data.collection ?? undefined,
-      p_q: data.q || undefined,
-      p_sizes: data.sizes ?? undefined,
-      p_colors: data.colors ?? undefined,
-      p_min: data.minPaise ?? undefined,
-      p_max: data.maxPaise ?? undefined,
+    const args: Database["public"]["Functions"]["catalog_list"]["Args"] = {
       p_in_stock: data.inStock ?? false,
       p_sort: data.sort,
       p_limit: data.pageSize,
       p_offset: (data.page - 1) * data.pageSize,
-    });
+    };
+    if (data.category) args.p_category = data.category;
+    if (data.collection) args.p_collection = data.collection;
+    if (data.q) args.p_q = data.q;
+    if (data.sizes?.length) args.p_sizes = data.sizes;
+    if (data.colors?.length) args.p_colors = data.colors;
+    if (data.minPaise !== undefined) args.p_min = data.minPaise;
+    if (data.maxPaise !== undefined) args.p_max = data.maxPaise;
+    const { data: rows, error } = await sb.rpc("catalog_list", args);
     if (error) throw new Error("Could not load products");
     const list = (rows ?? []) as Row[];
-    return { items: list.map(toSummary), total: Number(list[0]?.total_count ?? 0), page: data.page, pageSize: data.pageSize };
+    return {
+      items: list.map(toSummary),
+      total: Number(list[0]?.total_count ?? 0),
+      page: data.page,
+      pageSize: data.pageSize,
+    };
   });
 
 /** Resolves a /shop/:slug to a category or collection. */
@@ -74,12 +81,19 @@ export const getListingContext = createServerFn({ method: "GET" })
 
 export const getFacets = createServerFn({ method: "GET" }).handler(async () => {
   const sb = await db();
-  const { data } = await sb.from("product_variants").select("size, color, color_hex").eq("is_active", true);
+  const { data } = await sb
+    .from("product_variants")
+    .select("size, color, color_hex")
+    .eq("is_active", true);
   const order = ["Free Size", "XS", "S", "M", "L", "XL", "XXL"];
-  const sizes = [...new Set((data ?? []).map((v) => v.size))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const sizes = [...new Set((data ?? []).map((v) => v.size))].sort(
+    (a, b) => order.indexOf(a) - order.indexOf(b),
+  );
   const colorMap = new Map<string, string | null>();
   for (const v of data ?? []) if (!colorMap.has(v.color)) colorMap.set(v.color, v.color_hex);
-  const colors = [...colorMap].map(([name, hex]) => ({ name, hex })).sort((a, b) => a.name.localeCompare(b.name));
+  const colors = [...colorMap]
+    .map(([name, hex]) => ({ name, hex }))
+    .sort((a, b) => a.name.localeCompare(b.name));
   return { sizes, colors };
 });
 
@@ -93,7 +107,9 @@ export const getNavigation = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const getProduct = createServerFn({ method: "GET" })
-  .inputValidator((d: unknown) => z.object({ slug: z.string().regex(/^[a-z0-9-]{1,100}$/) }).parse(d))
+  .inputValidator((d: unknown) =>
+    z.object({ slug: z.string().regex(/^[a-z0-9-]{1,100}$/) }).parse(d),
+  )
   .handler(async ({ data }) => {
     const sb = await db();
     const { data: p } = await sb
