@@ -13,7 +13,7 @@ import { EmptyState, ErrorState } from "./states";
 type Props = {
   title: string;
   description?: string | null;
-  crumbs: { label: string; to?: string; params?: Record<string, string> }[];
+  crumbs: { label: string; to?: "/" | "/shop" }[];
   scope: { category?: string; collection?: string; q?: string };
   search: ListingSearch;
   onSearch: (next: ListingSearch) => void;
@@ -50,7 +50,7 @@ export function Listing({ title, description, crumbs, scope, search, onSearch }:
         <ol className="flex flex-wrap gap-2">
           {crumbs.map((c, i) => (
             <li key={c.label} className="flex gap-2">
-              {c.to ? <Link to={c.to} params={c.params} className="hover:text-foreground">{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+              {c.to ? <Link to={c.to} className="hover:text-foreground">{c.label}</Link> : <span aria-current="page">{c.label}</span>}
               {i < crumbs.length - 1 && <span aria-hidden>/</span>}
             </li>
           ))}

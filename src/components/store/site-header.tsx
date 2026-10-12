@@ -15,7 +15,7 @@ export function SiteHeader() {
     <>
       {SITE.announcement.enabled && (
         <div className="bg-surface-ink px-4 py-2 text-center text-[0.7rem] uppercase tracking-[0.22em] text-surface-ink-foreground">
-          <Link to={SITE.announcement.href} className="block truncate hover:underline">
+          <Link to="/shop/$slug" params={{ slug: SITE.announcement.slug }} className="block truncate hover:underline">
             {SITE.announcement.text}
           </Link>
         </div>
@@ -36,14 +36,13 @@ export function SiteHeader() {
             <nav aria-label="Main" className="hidden lg:block">
               <ul className="flex items-center gap-7 text-[0.78rem] uppercase tracking-[0.16em]">
                 {SITE.mainNav.map((n) => (
-                  <li key={n.to}>
-                    <Link
-                      to={n.to}
-                      activeOptions={{ exact: n.to === "/shop" }}
+                  <li key={n.label}>
+                    <ShopLink
+                      slug={n.slug}
                       className="border-b border-transparent py-1 transition hover:border-foreground data-[status=active]:border-primary data-[status=active]:text-primary"
                     >
                       {n.label}
-                    </Link>
+                    </ShopLink>
                   </li>
                 ))}
               </ul>
@@ -83,11 +82,11 @@ export function SiteHeader() {
           </SheetHeader>
           <nav aria-label="Mobile" className="mt-8">
             <ul className="space-y-1">
-              {[...SITE.mainNav, { label: "Co-ord Sets", to: "/shop/co-ord-sets" }, { label: "Festive", to: "/shop/festive" }].map((n) => (
-                <li key={n.to}>
-                  <Link to={n.to} onClick={() => setMenuOpen(false)} className="block py-3 font-display text-2xl">
+              {[...SITE.mainNav, { label: "Co-ord Sets", slug: "co-ord-sets" }, { label: "Festive", slug: "festive" }].map((n) => (
+                <li key={n.label}>
+                  <ShopLink slug={n.slug} onClick={() => setMenuOpen(false)} className="block py-3 font-display text-2xl">
                     {n.label}
-                  </Link>
+                  </ShopLink>
                 </li>
               ))}
             </ul>
@@ -100,5 +99,13 @@ export function SiteHeader() {
         </SheetContent>
       </Sheet>
     </>
+  );
+}
+
+export function ShopLink({ slug, className, children, onClick }: { slug: string | null; className?: string; children: React.ReactNode; onClick?: () => void }) {
+  return slug ? (
+    <Link to="/shop/$slug" params={{ slug }} className={className} onClick={onClick}>{children}</Link>
+  ) : (
+    <Link to="/shop" activeOptions={{ exact: true }} className={className} onClick={onClick}>{children}</Link>
   );
 }
