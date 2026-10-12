@@ -1,7 +1,7 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { attachSupabaseAuth } from "./integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -18,6 +18,17 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+const securityHeaders = createMiddleware().server(async ({ next }) => {
+  const result = await next();
+  const res = result.response;
+  if (res?.headers) {
+    res.headers.set("x-content-type-options", "nosniff");
+    res.headers.set("referrer-policy", "strict-origin-when-cross-origin");
+    res.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  }
+  return result;
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -26,6 +37,6 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
+  requestMiddleware: [errorMiddleware, securityHeaders, csrfMiddleware],
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));
