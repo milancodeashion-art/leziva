@@ -16,6 +16,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         qc.removeQueries({ queryKey: ["me"] });
         qc.removeQueries({ queryKey: ["wishlist"] });
         qc.removeQueries({ queryKey: ["addresses"] });
+        qc.removeQueries({ queryKey: ["cart"] });
       }
     });
     supabase.auth

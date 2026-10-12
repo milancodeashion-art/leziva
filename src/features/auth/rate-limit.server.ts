@@ -8,6 +8,7 @@ export const RATE_LIMITS = {
   resend_verification: { limit: 5, windowSeconds: 3600 },
   account_sensitive: { limit: 10, windowSeconds: 3600 },
   admin_action: { limit: 60, windowSeconds: 600 },
+  cart_write: { limit: 120, windowSeconds: 600 },
 } as const;
 
 export type RateLimitAction = keyof typeof RATE_LIMITS;
