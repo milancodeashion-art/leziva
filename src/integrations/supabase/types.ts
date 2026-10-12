@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      addresses: {
+        Row: {
+          city: string
+          created_at: string
+          full_name: string
+          id: string
+          is_default: boolean
+          line1: string
+          line2: string | null
+          phone: string
+          pincode: string
+          state: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          city: string
+          created_at?: string
+          full_name: string
+          id?: string
+          is_default?: boolean
+          line1: string
+          line2?: string | null
+          phone: string
+          pincode: string
+          state: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          is_default?: boolean
+          line1?: string
+          line2?: string | null
+          phone?: string
+          pincode?: string
+          state?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "addresses_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -44,6 +97,66 @@ export type Database = {
           request_id?: string | null
           resource_id?: string | null
           resource_type?: string
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      collections: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
         }
         Relationships: []
       }
@@ -81,6 +194,201 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      newsletter_subscriptions: {
+        Row: {
+          consent_text: string
+          consented_at: string
+          email: string
+          id: string
+          normalized_email: string
+          unsubscribed_at: string | null
+        }
+        Insert: {
+          consent_text: string
+          consented_at?: string
+          email: string
+          id?: string
+          normalized_email: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          consent_text?: string
+          consented_at?: string
+          email?: string
+          id?: string
+          normalized_email?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
+      product_collections: {
+        Row: {
+          collection_id: string
+          product_id: string
+        }
+        Insert: {
+          collection_id: string
+          product_id: string
+        }
+        Update: {
+          collection_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_collections_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_collections_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_images: {
+        Row: {
+          alt: string
+          id: string
+          product_id: string
+          sort_order: number
+          url: string
+        }
+        Insert: {
+          alt: string
+          id?: string
+          product_id: string
+          sort_order?: number
+          url: string
+        }
+        Update: {
+          alt?: string
+          id?: string
+          product_id?: string
+          sort_order?: number
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          color: string
+          color_hex: string | null
+          id: string
+          is_active: boolean
+          product_id: string
+          size: string
+          sku: string
+          stock_available: number | null
+          stock_on_hand: number
+          stock_reserved: number
+        }
+        Insert: {
+          color: string
+          color_hex?: string | null
+          id?: string
+          is_active?: boolean
+          product_id: string
+          size: string
+          sku: string
+          stock_available?: number | null
+          stock_on_hand?: number
+          stock_reserved?: number
+        }
+        Update: {
+          color?: string
+          color_hex?: string | null
+          id?: string
+          is_active?: boolean
+          product_id?: string
+          size?: string
+          sku?: string
+          stock_available?: number | null
+          stock_on_hand?: number
+          stock_reserved?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          care: string | null
+          category_id: string
+          compare_at_paise: number | null
+          created_at: string
+          description: string | null
+          fabric: string | null
+          fts: unknown
+          id: string
+          name: string
+          price_paise: number
+          recommended_rank: number
+          slug: string
+          status: Database["public"]["Enums"]["product_status"]
+          updated_at: string
+        }
+        Insert: {
+          care?: string | null
+          category_id: string
+          compare_at_paise?: number | null
+          created_at?: string
+          description?: string | null
+          fabric?: string | null
+          fts?: unknown
+          id?: string
+          name: string
+          price_paise: number
+          recommended_rank?: number
+          slug: string
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+        }
+        Update: {
+          care?: string | null
+          category_id?: string
+          compare_at_paise?: number | null
+          created_at?: string
+          description?: string | null
+          fabric?: string | null
+          fts?: unknown
+          id?: string
+          name?: string
+          price_paise?: number
+          recommended_rank?: number
+          slug?: string
+          status?: Database["public"]["Enums"]["product_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
             referencedColumns: ["id"]
           },
         ]
@@ -163,6 +471,39 @@ export type Database = {
         }
         Relationships: []
       }
+      wishlist_items: {
+        Row: {
+          created_at: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlist_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wishlist_items_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -175,6 +516,36 @@ export type Database = {
           _target: string
         }
         Returns: undefined
+      }
+      catalog_list: {
+        Args: {
+          p_category?: string
+          p_collection?: string
+          p_colors?: string[]
+          p_in_stock?: boolean
+          p_limit?: number
+          p_max?: number
+          p_min?: number
+          p_offset?: number
+          p_q?: string
+          p_sizes?: string[]
+          p_sort?: string
+        }
+        Returns: {
+          colors: Json
+          compare_at_paise: number
+          created_at: string
+          hover_image_url: string
+          id: string
+          image_alt: string
+          image_url: string
+          in_stock: boolean
+          name: string
+          price_paise: number
+          sizes: string[]
+          slug: string
+          total_count: number
+        }[]
       }
       check_rate_limit: {
         Args: { _bucket: string; _limit: number; _window_seconds: number }
@@ -218,6 +589,7 @@ export type Database = {
         | "support_agent"
         | "customer"
       deletion_status: "pending" | "in_review" | "completed" | "rejected"
+      product_status: "draft" | "published" | "archived"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -354,6 +726,7 @@ export const Constants = {
         "customer",
       ],
       deletion_status: ["pending", "in_review", "completed", "rejected"],
+      product_status: ["draft", "published", "archived"],
     },
   },
 } as const
