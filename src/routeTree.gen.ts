@@ -25,6 +25,12 @@ import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
 import { Route as AuthenticatedAccountAddressesRouteImport } from './routes/_authenticated/account.addresses'
 import { Route as AuthenticatedAccountOrdersRouteImport } from './routes/_authenticated/account.orders'
+import { Route as ApiV1CategoriesIndexRouteImport } from './routes/api/v1/categories.index'
+import { Route as ApiV1CategoriesSlugRouteImport } from './routes/api/v1/categories.$slug'
+import { Route as ApiV1CollectionsIndexRouteImport } from './routes/api/v1/collections.index'
+import { Route as ApiV1ProductsIndexRouteImport } from './routes/api/v1/products.index'
+import { Route as ApiV1ProductsSlugRouteImport } from './routes/api/v1/products.$slug'
+import { Route as ApiV1CollectionsSlugProductsRouteImport } from './routes/api/v1/collections.$slug.products'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -108,6 +114,37 @@ const AuthenticatedAccountOrdersRoute =
     path: '/account/orders',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiV1CategoriesIndexRoute = ApiV1CategoriesIndexRouteImport.update({
+  id: '/api/v1/categories/',
+  path: '/api/v1/categories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CategoriesSlugRoute = ApiV1CategoriesSlugRouteImport.update({
+  id: '/api/v1/categories/$slug',
+  path: '/api/v1/categories/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CollectionsIndexRoute = ApiV1CollectionsIndexRouteImport.update({
+  id: '/api/v1/collections/',
+  path: '/api/v1/collections/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ProductsIndexRoute = ApiV1ProductsIndexRouteImport.update({
+  id: '/api/v1/products/',
+  path: '/api/v1/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ProductsSlugRoute = ApiV1ProductsSlugRouteImport.update({
+  id: '/api/v1/products/$slug',
+  path: '/api/v1/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CollectionsSlugProductsRoute =
+  ApiV1CollectionsSlugProductsRouteImport.update({
+    id: '/api/v1/collections/$slug/products',
+    path: '/api/v1/collections/$slug/products',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -125,6 +162,12 @@ export interface FileRoutesByFullPath {
   '/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/account/': typeof AuthenticatedAccountIndexRoute
+  '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
+  '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
+  '/api/v1/categories/': typeof ApiV1CategoriesIndexRoute
+  '/api/v1/collections/': typeof ApiV1CollectionsIndexRoute
+  '/api/v1/products/': typeof ApiV1ProductsIndexRoute
+  '/api/v1/collections/$slug/products': typeof ApiV1CollectionsSlugProductsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +185,12 @@ export interface FileRoutesByTo {
   '/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/account': typeof AuthenticatedAccountIndexRoute
+  '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
+  '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
+  '/api/v1/categories': typeof ApiV1CategoriesIndexRoute
+  '/api/v1/collections': typeof ApiV1CollectionsIndexRoute
+  '/api/v1/products': typeof ApiV1ProductsIndexRoute
+  '/api/v1/collections/$slug/products': typeof ApiV1CollectionsSlugProductsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +210,12 @@ export interface FileRoutesById {
   '/_authenticated/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/_authenticated/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
+  '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
+  '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
+  '/api/v1/categories/': typeof ApiV1CategoriesIndexRoute
+  '/api/v1/collections/': typeof ApiV1CollectionsIndexRoute
+  '/api/v1/products/': typeof ApiV1ProductsIndexRoute
+  '/api/v1/collections/$slug/products': typeof ApiV1CollectionsSlugProductsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,6 +235,12 @@ export interface FileRouteTypes {
     | '/account/addresses'
     | '/account/orders'
     | '/account/'
+    | '/api/v1/categories/$slug'
+    | '/api/v1/products/$slug'
+    | '/api/v1/categories/'
+    | '/api/v1/collections/'
+    | '/api/v1/products/'
+    | '/api/v1/collections/$slug/products'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -197,6 +258,12 @@ export interface FileRouteTypes {
     | '/account/addresses'
     | '/account/orders'
     | '/account'
+    | '/api/v1/categories/$slug'
+    | '/api/v1/products/$slug'
+    | '/api/v1/categories'
+    | '/api/v1/collections'
+    | '/api/v1/products'
+    | '/api/v1/collections/$slug/products'
   id:
     | '__root__'
     | '/'
@@ -215,6 +282,12 @@ export interface FileRouteTypes {
     | '/_authenticated/account/addresses'
     | '/_authenticated/account/orders'
     | '/_authenticated/account/'
+    | '/api/v1/categories/$slug'
+    | '/api/v1/products/$slug'
+    | '/api/v1/categories/'
+    | '/api/v1/collections/'
+    | '/api/v1/products/'
+    | '/api/v1/collections/$slug/products'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -230,6 +303,12 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRoute
   ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
+  ApiV1CategoriesSlugRoute: typeof ApiV1CategoriesSlugRoute
+  ApiV1ProductsSlugRoute: typeof ApiV1ProductsSlugRoute
+  ApiV1CategoriesIndexRoute: typeof ApiV1CategoriesIndexRoute
+  ApiV1CollectionsIndexRoute: typeof ApiV1CollectionsIndexRoute
+  ApiV1ProductsIndexRoute: typeof ApiV1ProductsIndexRoute
+  ApiV1CollectionsSlugProductsRoute: typeof ApiV1CollectionsSlugProductsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -346,6 +425,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountOrdersRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/v1/categories/': {
+      id: '/api/v1/categories/'
+      path: '/api/v1/categories'
+      fullPath: '/api/v1/categories/'
+      preLoaderRoute: typeof ApiV1CategoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/categories/$slug': {
+      id: '/api/v1/categories/$slug'
+      path: '/api/v1/categories/$slug'
+      fullPath: '/api/v1/categories/$slug'
+      preLoaderRoute: typeof ApiV1CategoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/collections/': {
+      id: '/api/v1/collections/'
+      path: '/api/v1/collections'
+      fullPath: '/api/v1/collections/'
+      preLoaderRoute: typeof ApiV1CollectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/products/': {
+      id: '/api/v1/products/'
+      path: '/api/v1/products'
+      fullPath: '/api/v1/products/'
+      preLoaderRoute: typeof ApiV1ProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/products/$slug': {
+      id: '/api/v1/products/$slug'
+      path: '/api/v1/products/$slug'
+      fullPath: '/api/v1/products/$slug'
+      preLoaderRoute: typeof ApiV1ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/collections/$slug/products': {
+      id: '/api/v1/collections/$slug/products'
+      path: '/api/v1/collections/$slug/products'
+      fullPath: '/api/v1/collections/$slug/products'
+      preLoaderRoute: typeof ApiV1CollectionsSlugProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -380,6 +501,12 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRoute,
   ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
+  ApiV1CategoriesSlugRoute: ApiV1CategoriesSlugRoute,
+  ApiV1ProductsSlugRoute: ApiV1ProductsSlugRoute,
+  ApiV1CategoriesIndexRoute: ApiV1CategoriesIndexRoute,
+  ApiV1CollectionsIndexRoute: ApiV1CollectionsIndexRoute,
+  ApiV1ProductsIndexRoute: ApiV1ProductsIndexRoute,
+  ApiV1CollectionsSlugProductsRoute: ApiV1CollectionsSlugProductsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
