@@ -1,19 +1,17 @@
 # LEZIVA Roadmap
 
 ## Phase 0 — Foundation
-- [x] Architecture + docs (docs/ARCHITECTURE.md)
-- [x] Design tokens (ivory / editorial blue / coral, Cormorant Garamond + Jost, motion, reduced motion)
-- [x] Error, logging, env-validation conventions; /api/health; tests
+- [x] Architecture + docs, design tokens, conventions, /api/health
 - [ ] Official logo + favicon — blocked: logo file not uploaded
 - [ ] Velocity endpoints — blocked: Velocity API PDF not uploaded
 
-## Phase 1 — Catalog & accounts
-- [ ] Enable Lovable Cloud; migrations for categories, products, variants, images, inventory, roles
-- [ ] Header/footer with logo, navigation, mobile menu
-- [ ] Collection listing with filters, product detail page
-- [ ] Sign up / sign in, profile, addresses
-- [ ] Admin product management
+## Phase 1 — Backend, database, auth
+- [x] Lovable Cloud enabled; profiles, roles, audit log, deletion requests, rate limits (docs/PHASE1_BACKEND.md)
+- [x] Register / login / logout / logout everywhere / forgot + reset password / Google
+- [x] Account page, role-change server function (super_admin only), /api/ready
+- [ ] First super admin — waits on owner signing up (bootstrap steps in docs)
+- [ ] Branded auth emails — waits on a sender domain
 
-## Phase 2 — Cart & checkout (Razorpay)
+## Phase 2 — Catalog, cart & checkout (Razorpay)
 ## Phase 3 — Shipping (Velocity) & order tracking
-## Phase 4 — Emails, jobs, admin orders, launch hardening
+## Phase 4 — Emails, jobs, admin dashboard, launch hardening

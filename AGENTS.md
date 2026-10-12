@@ -17,6 +17,8 @@
 - Server env read only via `src/lib/env.server.ts` inside handlers, so missing config fails loudly and secrets never reach the client.
 - Money stored as integer paise; inventory changes use atomic conditional updates to prevent overselling.
 - Webhooks/payments are idempotent via unique provider event IDs.
-- Background work uses a Postgres jobs table + cron route instead of Redis/BullMQ (no persistent Redis on edge).
+- Background work and rate limiting use Postgres (jobs table + cron route; `check_rate_limit` fixed window, fail-closed) instead of Redis, which is unavailable on the edge runtime.
 - All colors/fonts/motion are tokens in `src/styles.css`; components use semantic classes only.
 - Full plan: docs/ARCHITECTURE.md; task list: roadmap.md.
+- Identity uses Lovable Cloud Auth (hashing, sessions, refresh rotation); app tables hold only profile data keyed by the auth user id.
+- Roles live only in `user_roles`; writes go exclusively through audited security-definer functions (`assign_role`/`revoke_role`) so privilege changes can't bypass checks.
