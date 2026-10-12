@@ -115,7 +115,7 @@ export const getProduct = createServerFn({ method: "GET" })
     const { data: p } = await sb
       .from("products")
       .select(
-        "id, slug, name, description, fabric, care, price_paise, compare_at_paise, category:categories(slug, name), images:product_images(url, alt, sort_order), variants:product_variants(id, sku, size, color, color_hex, stock_available)",
+        "id, slug, name, short_description, description, fabric, care, seo_title, seo_description, price_paise, compare_at_paise, category:categories(slug, name), collections:collections(slug, name), images:product_images(url, alt, sort_order, is_primary, variant_id), variants:product_variants(id, sku, size, color, color_hex, stock_available, price_paise, compare_at_paise)",
       )
       .eq("slug", data.slug)
       .maybeSingle();
