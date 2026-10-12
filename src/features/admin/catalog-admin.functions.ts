@@ -89,9 +89,9 @@ export const updateProduct = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     try {
       await guard(context.supabase, context.userId);
-      const row: Record<string, unknown> = {};
+      const row: Database["public"]["Tables"]["products"]["Update"] = {};
       for (const [k, v] of Object.entries(data.patch))
-        row[PRODUCT_PATCHABLE[k as keyof typeof PRODUCT_PATCHABLE]] = v;
+        (row as Record<string, unknown>)[PRODUCT_PATCHABLE[k as keyof typeof PRODUCT_PATCHABLE]] = v;
       const { error } = await context.supabase.from("products").update(row).eq("id", data.id);
       if (error) dbFail(error);
       return ok(true);
