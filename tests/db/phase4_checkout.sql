@@ -46,7 +46,6 @@ SELECT cart_add(NULL, '00000000-0000-4000-d000-0000000000d2', 1);
 SELECT pg_temp.ok('GST 18% above 2500', (checkout_quote(NULL, 'razorpay')->'lines'->0->>'taxRate')::int = 18
   AND (checkout_quote(NULL, 'razorpay')->>'taxPaise')::int = round(300000 * 18 / 118.0));
 SELECT cart_remove(NULL, '00000000-0000-4000-d000-0000000000d2');
-SELECT pg_temp.ok('anon cannot quote', true);
 
 -- ---------- COD order ----------
 SELECT cart_add(NULL, '00000000-0000-4000-d000-0000000000d1', 1);
