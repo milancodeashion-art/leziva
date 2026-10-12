@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
+import { toast } from "sonner";
 import { useResolvedCart } from "@/features/cart/use-resolved-cart";
-import { MAX_QTY_PER_LINE } from "@/features/cart/cart.functions";
+import { MAX_QTY_PER_LINE } from "@/features/cart/cart.types";
+import type { ApiResult } from "@/lib/errors";
 import { formatINR } from "@/lib/money";
 import { Button } from "@/components/ui/button";
 import {
@@ -69,7 +71,8 @@ export function CartLines({ compact }: { compact?: boolean }) {
               </Link>
               <button
                 aria-label={`Remove ${l.name}`}
-                onClick={() => cart.remove(l.variantId)}
+                disabled={cart.pending}
+                onClick={() => notify(cart.remove(l.variantId))}
                 className="grid size-8 place-items-center rounded-full hover:bg-secondary"
               >
                 <X className="size-4" />
@@ -78,11 +81,21 @@ export function CartLines({ compact }: { compact?: boolean }) {
             <p className="mt-1 text-xs text-muted-foreground">
               {l.color} · {l.size}
             </p>
-            {l.available === 0 ? (
+            {l.issue === "unavailable" ? (
+              <p className="mt-2 text-xs text-destructive">
+                No longer available — please remove this item.
+              </p>
+            ) : l.issue === "out_of_stock" ? (
               <p className="mt-2 text-xs text-destructive">Sold out — please remove this item.</p>
-            ) : l.qty < l.requestedQty ? (
+            ) : l.issue === "insufficient_stock" ? (
               <p className="mt-2 text-xs text-destructive">Only {l.available} available.</p>
             ) : null}
+            {l.priceChanged && l.previousUnitPricePaise !== null && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                Price updated from {formatINR(l.previousUnitPricePaise)} to{" "}
+                {formatINR(l.unitPricePaise)}.
+              </p>
+            )}
             <div className="mt-auto flex items-center justify-between pt-3">
               <div
                 className="flex items-center border"
@@ -92,8 +105,8 @@ export function CartLines({ compact }: { compact?: boolean }) {
                 <button
                   className="grid size-9 place-items-center disabled:opacity-40"
                   aria-label="Decrease quantity"
-                  disabled={l.requestedQty <= 1}
-                  onClick={() => cart.setQty(l.variantId, l.requestedQty - 1)}
+                  disabled={l.requestedQty <= 1 || cart.pending}
+                  onClick={() => notify(cart.setQty(l.variantId, l.requestedQty - 1))}
                 >
                   <Minus className="size-3.5" />
                 </button>
@@ -103,19 +116,27 @@ export function CartLines({ compact }: { compact?: boolean }) {
                 <button
                   className="grid size-9 place-items-center disabled:opacity-40"
                   aria-label="Increase quantity"
-                  disabled={l.requestedQty >= Math.min(l.available, MAX_QTY_PER_LINE)}
-                  onClick={() => cart.setQty(l.variantId, l.requestedQty + 1)}
+                  disabled={
+                    cart.pending || l.requestedQty >= Math.min(l.available, MAX_QTY_PER_LINE)
+                  }
+                  onClick={() => notify(cart.setQty(l.variantId, l.requestedQty + 1))}
                 >
                   <Plus className="size-3.5" />
                 </button>
               </div>
-              <span className="text-sm font-medium">{formatINR(l.unitPricePaise * l.qty)}</span>
+              <span className="text-sm font-medium">{formatINR(l.lineTotalPaise)}</span>
             </div>
           </div>
         </li>
       ))}
     </ul>
   );
+}
+
+function notify(p: Promise<ApiResult<unknown>>) {
+  p.then((r) => {
+    if (!r.ok) toast.error(r.error.message);
+  }).catch(() => toast.error("We couldn't update your bag. Please try again."));
 }
 
 export function CartDrawer() {

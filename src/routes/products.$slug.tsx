@@ -82,12 +82,21 @@ function ProductPage() {
   const variant = p.variants.find((v) => v.color === color && v.size === size) ?? null;
   const anyInStock = p.variants.some((v) => v.available > 0);
 
-  function add(goToBag: boolean) {
+  async function add(goToBag: boolean) {
     if (!variant || variant.available <= 0) {
       setShowError(true);
       return;
     }
-    cart.add(variant.id, 1);
+    try {
+      const res = await cart.add(variant.id, 1);
+      if (!res.ok) {
+        toast.error(res.error.message);
+        return;
+      }
+    } catch {
+      toast.error("We couldn't add this to your bag. Please try again.");
+      return;
+    }
     if (goToBag) navigate({ to: "/cart" });
     else {
       cart.setOpen(true);
