@@ -57,9 +57,15 @@ function CartPage() {
             <p className="mt-6 text-xs text-muted-foreground">
               Coupon codes can be applied at checkout.
             </p>
-            <Button size="lg" className="mt-6 w-full" disabled title="Checkout opens soon">
-              Checkout — coming soon
-            </Button>
+            {blocked ? (
+              <Button size="lg" className="mt-6 w-full" disabled>
+                Checkout
+              </Button>
+            ) : (
+              <Button asChild size="lg" className="mt-6 w-full">
+                <Link to="/checkout">Checkout</Link>
+              </Button>
+            )}
             {blocked && (
               <p className="mt-3 text-xs text-destructive">
                 Some items need attention before checkout.
