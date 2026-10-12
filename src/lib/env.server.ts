@@ -21,7 +21,9 @@ export type ServerEnv = z.infer<typeof schema>;
 export function getServerEnv(): ServerEnv {
   const parsed = schema.safeParse(process.env);
   if (!parsed.success) {
-    throw new Error(`Invalid server environment: ${parsed.error.issues.map((i) => i.path.join(".")).join(", ")}`);
+    throw new Error(
+      `Invalid server environment: ${parsed.error.issues.map((i) => i.path.join(".")).join(", ")}`,
+    );
   }
   return parsed.data;
 }

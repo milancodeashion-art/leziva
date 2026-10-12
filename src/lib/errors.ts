@@ -38,7 +38,10 @@ export class AppError extends Error {
 }
 
 export type ApiSuccess<T> = { ok: true; data: T };
-export type ApiFailure = { ok: false; error: { code: ErrorCode; message: string; details?: unknown } };
+export type ApiFailure = {
+  ok: false;
+  error: { code: ErrorCode; message: string; details?: unknown };
+};
 export type ApiResult<T> = ApiSuccess<T> | ApiFailure;
 
 export const ok = <T>(data: T): ApiSuccess<T> => ({ ok: true, data });

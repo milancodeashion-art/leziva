@@ -7,10 +7,14 @@ export const Route = createFileRoute("/")({
       { title: "LEZIVA — Sarees, Kurtis & Contemporary Womenswear" },
       {
         name: "description",
-        content: "LEZIVA is a fashion house for sarees, kurtis, dresses and modern ethnic wear. Our storefront is being prepared.",
+        content:
+          "LEZIVA is a fashion house for sarees, kurtis, dresses and modern ethnic wear. Our storefront is being prepared.",
       },
       { property: "og:title", content: "LEZIVA — Sarees, Kurtis & Contemporary Womenswear" },
-      { property: "og:description", content: "A fashion house for sarees, kurtis, dresses and modern ethnic wear." },
+      {
+        property: "og:description",
+        content: "A fashion house for sarees, kurtis, dresses and modern ethnic wear.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,8 +40,8 @@ function Index() {
           </h1>
           <div className="rule-coral mt-8" />
           <p className="mt-8 max-w-prose text-base leading-relaxed text-muted-foreground">
-            Our storefront is being carefully prepared. New collections of handwoven sarees,
-            kurtis and contemporary womenswear will arrive here soon.
+            Our storefront is being carefully prepared. New collections of handwoven sarees, kurtis
+            and contemporary womenswear will arrive here soon.
           </p>
         </div>
         <figure className="md:col-span-7">
