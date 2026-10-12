@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiReadyRouteImport } from './routes/api/ready'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
@@ -54,6 +55,11 @@ const ApiReadyRoute = ApiReadyRouteImport.update({
   path: '/api/ready',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/shop/',
   path: '/shop/',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/api/health': typeof ApiHealthRoute
   '/api/ready': typeof ApiReadyRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/account/': typeof AuthenticatedAccountIndexRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/api/health': typeof ApiHealthRoute
   '/api/ready': typeof ApiReadyRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop': typeof ShopIndexRoute
   '/account': typeof AuthenticatedAccountIndexRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/api/health': typeof ApiHealthRoute
   '/api/ready': typeof ApiReadyRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/health'
     | '/api/ready'
+    | '/products/$slug'
     | '/shop/$slug'
     | '/shop/'
     | '/account/'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/health'
     | '/api/ready'
+    | '/products/$slug'
     | '/shop/$slug'
     | '/shop'
     | '/account'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/api/health'
     | '/api/ready'
+    | '/products/$slug'
     | '/shop/$slug'
     | '/shop/'
     | '/_authenticated/account/'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiReadyRoute: typeof ApiReadyRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
   ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
 }
@@ -206,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReadyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/': {
       id: '/shop/'
       path: '/shop'
@@ -250,6 +270,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiReadyRoute: ApiReadyRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
   ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
 }
