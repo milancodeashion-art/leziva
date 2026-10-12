@@ -57,7 +57,7 @@ SELECT pg_temp.ok('movement logged', (SELECT count(*) FROM inventory_movements W
 UPDATE products SET status = 'published' WHERE slug = 'p3-test-saree';
 SELECT pg_temp.ok('publish sets published_at', (SELECT published_at IS NOT NULL FROM products WHERE slug='p3-test-saree'));
 SELECT pg_temp.ok('category cycle rejected',
-  pg_temp.raises($q$UPDATE categories SET parent_id = id WHERE slug='p3-test-cat'$q$, 'categories_parent_not_self'));
+  pg_temp.raises($q$UPDATE categories SET parent_id = id WHERE slug='p3-test-cat'$q$, 'CATEGORY_CYCLE'));
 SELECT pg_temp.ok('category with products cannot be deleted',
   pg_temp.raises($q$DELETE FROM categories WHERE slug='p3-test-cat'$q$, 'foreign key'));
 SELECT pg_temp.ok('admin action audited', EXISTS (SELECT 1 FROM audit_logs WHERE action = 'inventory.adjust' AND resource_id = '00000000-0000-4000-d000-000000000001'));
