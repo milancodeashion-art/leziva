@@ -56,6 +56,9 @@ export const listInputSchema = z.object({
   sort: z.enum(SORTS).default("recommended"),
   page: z.number().int().min(1).max(500).default(1),
   pageSize: z.number().int().min(1).max(48).default(PAGE_SIZE),
+}).refine((v) => v.minPaise === undefined || v.maxPaise === undefined || v.minPaise <= v.maxPaise, {
+  message: "Minimum price must not exceed maximum price",
+  path: ["minPaise"],
 });
 export type ListInput = z.input<typeof listInputSchema>;
 
