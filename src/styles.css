@@ -51,6 +51,9 @@
   --color-editorial: var(--editorial);
   --color-coral: var(--coral);
   --color-ink: var(--ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-surface-ink: var(--surface-ink);
+  --color-surface-ink-foreground: var(--surface-ink-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -90,6 +93,9 @@
   --editorial: oklch(0.47 0.105 248);    /* #226192 */
   --coral: oklch(0.73 0.135 45);         /* #EF8557 */
   --ink: oklch(0.22 0.03 252);
+  --accent-strong: oklch(0.52 0.14 40);  /* coral darkened for AA text on ivory */
+  --surface-ink: oklch(0.3 0.07 250);
+  --surface-ink-foreground: oklch(0.94 0.012 84);
 
   /* Semantic */
   --background: var(--ivory);
