@@ -1,5 +1,4 @@
-import { keepPreviousData, useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useRef } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { SlidersHorizontal } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -41,12 +40,8 @@ function clean(s: ListingSearch): ListingSearch {
 
 export function Listing({ title, description, crumbs, scope, search, onSearch }: Props) {
   const input = searchToInput(search, scope);
-  // First render suspends (matches SSR); later filter changes keep the previous grid visible.
-  const first = useSuspenseQuery(productsQuery(input));
-  const mounted = useRef(false);
-  useEffect(() => { mounted.current = true; }, []);
-  const live = useQuery({ ...productsQuery(input), placeholderData: keepPreviousData });
-  const q = { ...live, data: live.data ?? first.data };
+  // Route loaders prefetch every filter combination, so this never suspends after navigation.
+  const q = useSuspenseQuery(productsQuery(input));
   const [filtersOpen, setFiltersOpen] = useState(false);
   const update = (patch: Partial<ListingSearch>, keepPage = false) =>
     onSearch(clean({ ...search, ...patch, ...(keepPage ? {} : { page: undefined }) }));
