@@ -36,6 +36,13 @@
       "when": 1791794340426,
       "tag": "0004_grant_is_catalog_admin_anon",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791794520885,
+      "tag": "0005_fix_audit_catalog_change",
+      "breakpoints": true
     }
   ]
 }
