@@ -64,6 +64,13 @@
       "when": 1791795914888,
       "tag": "0008_phase4_checkout_orders_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791795986423,
+      "tag": "0009_schedule_expire_stale_orders_hourly",
+      "breakpoints": true
     }
   ]
 }
