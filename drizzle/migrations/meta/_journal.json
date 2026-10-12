@@ -50,6 +50,13 @@
       "when": 1791794589017,
       "tag": "0006_tighten_catalog_cart_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791794656526,
+      "tag": "0007_variants_insert_id_grant",
+      "breakpoints": true
     }
   ]
 }
