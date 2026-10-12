@@ -25,6 +25,7 @@ import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as AuthenticatedAccountIndexRouteImport } from './routes/_authenticated/account.index'
 import { Route as AuthenticatedAccountAddressesRouteImport } from './routes/_authenticated/account.addresses'
 import { Route as AuthenticatedAccountOrdersRouteImport } from './routes/_authenticated/account.orders'
+import { Route as ApiPublicRazorpayWebhookRouteImport } from './routes/api/public/razorpay/webhook'
 import { Route as ApiV1CategoriesIndexRouteImport } from './routes/api/v1/categories.index'
 import { Route as ApiV1CategoriesSlugRouteImport } from './routes/api/v1/categories.$slug'
 import { Route as ApiV1CollectionsIndexRouteImport } from './routes/api/v1/collections.index'
@@ -114,6 +115,12 @@ const AuthenticatedAccountOrdersRoute =
     path: '/account/orders',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const ApiPublicRazorpayWebhookRoute =
+  ApiPublicRazorpayWebhookRouteImport.update({
+    id: '/api/public/razorpay/webhook',
+    path: '/api/public/razorpay/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1CategoriesIndexRoute = ApiV1CategoriesIndexRouteImport.update({
   id: '/api/v1/categories/',
   path: '/api/v1/categories/',
@@ -162,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/account/': typeof AuthenticatedAccountIndexRoute
+  '/api/public/razorpay/webhook': typeof ApiPublicRazorpayWebhookRoute
   '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
   '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
   '/api/v1/categories/': typeof ApiV1CategoriesIndexRoute
@@ -185,6 +193,7 @@ export interface FileRoutesByTo {
   '/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/account': typeof AuthenticatedAccountIndexRoute
+  '/api/public/razorpay/webhook': typeof ApiPublicRazorpayWebhookRoute
   '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
   '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
   '/api/v1/categories': typeof ApiV1CategoriesIndexRoute
@@ -210,6 +219,7 @@ export interface FileRoutesById {
   '/_authenticated/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/_authenticated/account/orders': typeof AuthenticatedAccountOrdersRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
+  '/api/public/razorpay/webhook': typeof ApiPublicRazorpayWebhookRoute
   '/api/v1/categories/$slug': typeof ApiV1CategoriesSlugRoute
   '/api/v1/products/$slug': typeof ApiV1ProductsSlugRoute
   '/api/v1/categories/': typeof ApiV1CategoriesIndexRoute
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/account/addresses'
     | '/account/orders'
     | '/account/'
+    | '/api/public/razorpay/webhook'
     | '/api/v1/categories/$slug'
     | '/api/v1/products/$slug'
     | '/api/v1/categories/'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/account/addresses'
     | '/account/orders'
     | '/account'
+    | '/api/public/razorpay/webhook'
     | '/api/v1/categories/$slug'
     | '/api/v1/products/$slug'
     | '/api/v1/categories'
@@ -282,6 +294,7 @@ export interface FileRouteTypes {
     | '/_authenticated/account/addresses'
     | '/_authenticated/account/orders'
     | '/_authenticated/account/'
+    | '/api/public/razorpay/webhook'
     | '/api/v1/categories/$slug'
     | '/api/v1/products/$slug'
     | '/api/v1/categories/'
@@ -303,6 +316,7 @@ export interface RootRouteChildren {
   ProductsSlugRoute: typeof ProductsSlugRoute
   ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
+  ApiPublicRazorpayWebhookRoute: typeof ApiPublicRazorpayWebhookRoute
   ApiV1CategoriesSlugRoute: typeof ApiV1CategoriesSlugRoute
   ApiV1ProductsSlugRoute: typeof ApiV1ProductsSlugRoute
   ApiV1CategoriesIndexRoute: typeof ApiV1CategoriesIndexRoute
@@ -425,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountOrdersRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/public/razorpay/webhook': {
+      id: '/api/public/razorpay/webhook'
+      path: '/api/public/razorpay/webhook'
+      fullPath: '/api/public/razorpay/webhook'
+      preLoaderRoute: typeof ApiPublicRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/categories/': {
       id: '/api/v1/categories/'
       path: '/api/v1/categories'
@@ -501,6 +522,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsSlugRoute: ProductsSlugRoute,
   ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
+  ApiPublicRazorpayWebhookRoute: ApiPublicRazorpayWebhookRoute,
   ApiV1CategoriesSlugRoute: ApiV1CategoriesSlugRoute,
   ApiV1ProductsSlugRoute: ApiV1ProductsSlugRoute,
   ApiV1CategoriesIndexRoute: ApiV1CategoriesIndexRoute,
