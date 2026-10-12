@@ -30,7 +30,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-1">
             <button
               type="button"
-              className={`${iconBtn} lg:hidden`}
+              className={`${iconBtn} xl:hidden`}
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -38,8 +38,8 @@ export function SiteHeader() {
             >
               <Menu className="size-5" strokeWidth={1.5} />
             </button>
-            <nav aria-label="Main" className="hidden lg:block">
-              <ul className="flex items-center gap-7 text-[0.78rem] uppercase tracking-[0.16em]">
+            <nav aria-label="Main" className="hidden xl:block">
+              <ul className="flex items-center gap-6 whitespace-nowrap text-[0.74rem] uppercase tracking-[0.14em]">
                 {SITE.mainNav.map((n) => (
                   <li key={n.label}>
                     <ShopLink
