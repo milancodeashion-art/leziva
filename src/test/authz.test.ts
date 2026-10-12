@@ -8,7 +8,13 @@ describe("auth hardening config", () => {
     expect(RATE_LIMITS.password_reset.limit).toBeLessThanOrEqual(5);
   });
   it("role input rejects unknown roles", () => {
-    const role = z.enum(["super_admin", "catalog_manager", "order_manager", "support_agent", "customer"]);
+    const role = z.enum([
+      "super_admin",
+      "catalog_manager",
+      "order_manager",
+      "support_agent",
+      "customer",
+    ]);
     expect(role.safeParse("admin").success).toBe(false);
     expect(role.safeParse("customer").success).toBe(true);
   });

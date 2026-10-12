@@ -11,7 +11,9 @@ export const getMe = createServerFn({ method: "GET" })
     const [{ data: profile, error }, { data: roles }] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, email, display_name, account_status, email_verified_at, last_login_at, created_at")
+        .select(
+          "id, email, display_name, account_status, email_verified_at, last_login_at, created_at",
+        )
         .eq("id", userId)
         .maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", userId),
@@ -22,7 +24,9 @@ export const getMe = createServerFn({ method: "GET" })
 
 export const updateDisplayName = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ displayName: z.string().trim().min(1).max(80) }).parse(d))
+  .inputValidator((d: unknown) =>
+    z.object({ displayName: z.string().trim().min(1).max(80) }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
       .from("profiles")
@@ -46,7 +50,9 @@ export const getDeletionRequests = createServerFn({ method: "GET" })
 
 export const requestDataDeletion = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ reason: z.string().trim().max(500).optional() }).parse(d))
+  .inputValidator((d: unknown) =>
+    z.object({ reason: z.string().trim().max(500).optional() }).parse(d),
+  )
   .handler(async ({ data, context }) => {
     try {
       const { enforceRateLimit } = await import("@/features/auth/rate-limit.server");
@@ -54,7 +60,8 @@ export const requestDataDeletion = createServerFn({ method: "POST" })
       const { error } = await context.supabase
         .from("data_deletion_requests")
         .insert({ user_id: context.userId, reason: data.reason ?? null });
-      if (error?.code === "23505") throw new AppError("CONFLICT", "You already have an open request.");
+      if (error?.code === "23505")
+        throw new AppError("CONFLICT", "You already have an open request.");
       if (error) throw new AppError("INTERNAL_ERROR", "Could not submit request.");
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin.rpc("write_audit", {

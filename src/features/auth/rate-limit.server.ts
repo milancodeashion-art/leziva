@@ -28,5 +28,6 @@ export async function enforceRateLimit(action: RateLimitAction, key: string) {
     logger.error("rate_limit.store_unavailable", { action });
     throw new AppError("RATE_LIMITED", "Please try again shortly.");
   }
-  if (data !== true) throw new AppError("RATE_LIMITED", "Too many attempts. Please wait and try again.");
+  if (data !== true)
+    throw new AppError("RATE_LIMITED", "Too many attempts. Please wait and try again.");
 }

@@ -13,7 +13,10 @@ export const guardAuthAttempt = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => input.parse(d))
   .handler(async ({ data }) => {
     const { enforceRateLimit } = await import("./rate-limit.server");
-    const ip = getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    const ip =
+      getRequestHeader("cf-connecting-ip") ??
+      getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
     try {
       await enforceRateLimit(data.action, `ip:${ip}`);
       await enforceRateLimit(data.action, `email:${data.email}`);

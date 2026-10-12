@@ -3,7 +3,13 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { AppError, ok, toFailure } from "@/lib/errors";
 
-export const ROLES = ["super_admin", "catalog_manager", "order_manager", "support_agent", "customer"] as const;
+export const ROLES = [
+  "super_admin",
+  "catalog_manager",
+  "order_manager",
+  "support_agent",
+  "customer",
+] as const;
 
 const input = z.object({
   userId: z.string().uuid(),

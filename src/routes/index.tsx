@@ -27,7 +27,9 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex max-w-wide items-center justify-between px-6 py-6 md:px-10">
         <span className="wordmark text-xl md:text-2xl">LEZIVA</span>
-        <Link to="/account" className="eyebrow hover:text-foreground">Account</Link>
+        <Link to="/account" className="eyebrow hover:text-foreground">
+          Account
+        </Link>
       </header>
 
       <section className="mx-auto grid max-w-wide gap-10 px-6 pb-16 md:grid-cols-12 md:gap-6 md:px-10 md:pb-24">

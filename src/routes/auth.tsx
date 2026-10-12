@@ -62,18 +62,26 @@ function AuthPage() {
       if (!pw.success) return toast.error(pw.error.issues[0]?.message ?? "Invalid password");
 
       if (mode === "signup") {
-        const name = String(form.get("name") ?? "").trim().slice(0, 80);
+        const name = String(form.get("name") ?? "")
+          .trim()
+          .slice(0, 80);
         const { error } = await supabase.auth.signUp({
           email: email.data,
           password: pw.data,
-          options: { emailRedirectTo: `${window.location.origin}/account`, data: { display_name: name || null } },
+          options: {
+            emailRedirectTo: `${window.location.origin}/account`,
+            data: { display_name: name || null },
+          },
         });
         if (error) return toast.error(error.message);
         setNotice("Check your inbox to verify your email, then sign in.");
         setMode("signin");
         return;
       }
-      const { error } = await supabase.auth.signInWithPassword({ email: email.data, password: pw.data });
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.data,
+        password: pw.data,
+      });
       if (error) return toast.error("Email or password is incorrect, or email not yet verified.");
       navigate({ to: safeNext(next) });
     } finally {
@@ -82,23 +90,34 @@ function AuthPage() {
   }
 
   async function google() {
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const result = await lovable.auth.signInWithOAuth("google", {
+      redirect_uri: window.location.origin,
+    });
     if (result.error) return toast.error("Google sign-in failed.");
     if (result.redirected) return;
     navigate({ to: safeNext(next) });
   }
 
-  const title = mode === "signin" ? "Welcome back" : mode === "signup" ? "Create your account" : "Reset password";
+  const title =
+    mode === "signin"
+      ? "Welcome back"
+      : mode === "signup"
+        ? "Create your account"
+        : "Reset password";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6 py-16">
       <div className="w-full max-w-sm">
-        <Link to="/" className="wordmark block text-center text-2xl">LEZIVA</Link>
+        <Link to="/" className="wordmark block text-center text-2xl">
+          LEZIVA
+        </Link>
         <h1 className="mt-10 text-center text-4xl">{title}</h1>
         <div className="rule-coral mx-auto mt-5" />
 
         {notice && (
-          <p role="status" className="mt-6 border bg-card p-3 text-sm text-card-foreground">{notice}</p>
+          <p role="status" className="mt-6 border bg-card p-3 text-sm text-card-foreground">
+            {notice}
+          </p>
         )}
 
         <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
@@ -110,7 +129,14 @@ function AuthPage() {
           )}
           <div className="space-y-1.5">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" required maxLength={254} autoComplete="email" />
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              required
+              maxLength={254}
+              autoComplete="email"
+            />
           </div>
           {mode !== "forgot" && (
             <div className="space-y-1.5">
@@ -127,14 +153,21 @@ function AuthPage() {
             </div>
           )}
           <Button type="submit" className="w-full" disabled={busy}>
-            {busy ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
+            {busy
+              ? "Please wait…"
+              : mode === "signin"
+                ? "Sign in"
+                : mode === "signup"
+                  ? "Create account"
+                  : "Send reset link"}
           </Button>
         </form>
 
         {mode !== "forgot" && (
           <>
             <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
-              <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+              <span className="h-px flex-1 bg-border" /> or{" "}
+              <span className="h-px flex-1 bg-border" />
             </div>
             <Button type="button" variant="outline" className="w-full" onClick={google}>
               Continue with Google
@@ -145,12 +178,30 @@ function AuthPage() {
         <div className="mt-8 flex flex-col items-center gap-2 text-sm">
           {mode === "signin" && (
             <>
-              <button type="button" className="underline-offset-4 hover:underline" onClick={() => setMode("signup")}>New to LEZIVA? Create an account</button>
-              <button type="button" className="text-muted-foreground underline-offset-4 hover:underline" onClick={() => setMode("forgot")}>Forgot password?</button>
+              <button
+                type="button"
+                className="underline-offset-4 hover:underline"
+                onClick={() => setMode("signup")}
+              >
+                New to LEZIVA? Create an account
+              </button>
+              <button
+                type="button"
+                className="text-muted-foreground underline-offset-4 hover:underline"
+                onClick={() => setMode("forgot")}
+              >
+                Forgot password?
+              </button>
             </>
           )}
           {mode !== "signin" && (
-            <button type="button" className="underline-offset-4 hover:underline" onClick={() => setMode("signin")}>Back to sign in</button>
+            <button
+              type="button"
+              className="underline-offset-4 hover:underline"
+              onClick={() => setMode("signin")}
+            >
+              Back to sign in
+            </button>
           )}
         </div>
       </div>
