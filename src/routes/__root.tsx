@@ -11,6 +11,11 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/features/auth/auth-context";
+import { CartProvider } from "@/features/cart/cart-context";
+import { SiteHeader } from "@/components/store/site-header";
+import { SiteFooter } from "@/components/store/site-footer";
+import { CartDrawer } from "@/components/store/cart-drawer";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -127,8 +132,20 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster />
+      <AuthProvider>
+        <CartProvider>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:px-4 focus:py-2">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <div id="main">
+            <Outlet />
+          </div>
+          <SiteFooter />
+          <CartDrawer />
+          <Toaster />
+        </CartProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
