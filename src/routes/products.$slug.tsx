@@ -196,7 +196,11 @@ function ProductPage() {
             <h1 className="text-4xl leading-tight md:text-5xl">{p.name}</h1>
             <WishlistButton productId={p.id} name={p.name} className="shrink-0 border" />
           </div>
-          <Price price={p.price_paise} compareAt={p.compare_at_paise} className="mt-4 text-base" />
+          <Price
+            price={variant?.price_paise ?? p.price_paise}
+            compareAt={variant?.price_paise ? variant.compare_at_paise : p.compare_at_paise}
+            className="mt-4 text-base"
+          />
           <p className="mt-1 text-xs text-muted-foreground">Inclusive of all taxes</p>
 
           {colors.length > 0 && (
