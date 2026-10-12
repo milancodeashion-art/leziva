@@ -15,6 +15,13 @@
       "when": 1791793014942,
       "tag": "0001_catalog_wishlist_addresses_newsletter",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791793114499,
+      "tag": "0002_seed_sample_catalog",
+      "breakpoints": true
     }
   ]
 }
