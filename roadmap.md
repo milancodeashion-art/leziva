@@ -30,5 +30,5 @@
 - [ ] Register webhook URL in Razorpay dashboard — owner, after publishing
 - [ ] Full browser payment test — waits on a signed-up account
 - [ ] Order emails — waits on sender domain
-## Phase 3 — Shipping (Velocity) & order tracking
-## Phase 4 — Emails, jobs, admin dashboard, launch hardening
+## Phase 5 — Shipping (Velocity) & order tracking
+## Phase 5+ — Emails, jobs, admin dashboard, launch hardening
