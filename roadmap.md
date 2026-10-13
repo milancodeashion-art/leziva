@@ -25,6 +25,10 @@
 - [ ] Admin dashboard UI + image uploads — later phase
 - [ ] Real catalogue — waits on owner
 
-## Phase 4 — Checkout (Razorpay)
+## Phase 4 — Checkout (Razorpay + COD)
+- [x] Checkout, coupons, GST, delivery charges, COD, Razorpay payment + webhook, orders pages (docs/PHASE4_CHECKOUT.md)
+- [ ] Register webhook URL in Razorpay dashboard — owner, after publishing
+- [ ] Full browser payment test — waits on a signed-up account
+- [ ] Order emails — waits on sender domain
 ## Phase 3 — Shipping (Velocity) & order tracking
 ## Phase 4 — Emails, jobs, admin dashboard, launch hardening
