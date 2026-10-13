@@ -22,8 +22,10 @@
 - Full plan: docs/ARCHITECTURE.md; task list: roadmap.md.
 - Identity uses Lovable Cloud Auth (hashing, sessions, refresh rotation); app tables hold only profile data keyed by the auth user id.
 - Roles live only in `user_roles`; writes go exclusively through audited security-definer functions (`assign_role`/`revoke_role`) so privilege changes can't bypass checks.
-- The bag stores only variant ids + quantities on the device; prices and stock are always re-read server-side (`resolveCart`) so the client can never set prices.
+- The bag lives in Postgres (see cart rule below); prices and stock are always re-read server-side so the client can never set prices.
 - Catalog listings go through the `catalog_list` SQL function with filters mirrored in URL search params, so filtered pages are shareable and prefetched by route loaders.
 - Carts live in Postgres and are reached only through `cart_*` SECURITY DEFINER functions that derive ownership from auth.uid() or a hashed httpOnly guest token, so no client can read or edit another cart.
 - Stock columns are not client-writable; all stock changes go through `adjust_inventory` (atomic, logged) and, later, the order transaction, so inventory has one audited write path.
 - Public catalog data is served by `src/features/catalog/catalog.server.ts`, shared by server functions and `/api/v1/*` REST routes, so both return identical, published-only data.
+- Checkout totals come only from the SQL pricing engine `_checkout_compute` (used by both quote and `place_order`), and business values live in `checkout_settings`, so displayed and charged amounts can never diverge.
+- Orders are created and moved between states only by SECURITY DEFINER functions (`place_order`, `mark_order_paid`, `_order_release`); payment confirmation requires a verified Razorpay signature or signed webhook plus a server-side payment re-fetch.

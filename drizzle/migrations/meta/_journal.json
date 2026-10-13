@@ -71,6 +71,13 @@
       "when": 1791795986423,
       "tag": "0009_schedule_expire_stale_orders_hourly",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791867180330,
+      "tag": "0010_tighten_order_grants",
+      "breakpoints": true
     }
   ]
 }
