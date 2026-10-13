@@ -99,11 +99,11 @@ SELECT cart_add(NULL, '00000000-0000-4000-d000-0000000000d1', 1);
 SELECT place_order('00000000-0000-4000-e000-0000000000e1', 'razorpay', '', 'key-rzp-0000000000002');
 SELECT pg_temp.ok('cannot oversell held stock', pg_temp.raises($q$SELECT cart_add(NULL, '00000000-0000-4000-d000-0000000000d1', 1)$q$, 'INSUFFICIENT_STOCK'));
 RESET ROLE;
+SELECT attach_gateway_order((SELECT id FROM orders WHERE idempotency_key = 'key-rzp-0000000000002'), 'order_TEST000002');
 UPDATE orders SET expires_at = now() - interval '1 minute' WHERE idempotency_key = 'key-rzp-0000000000002';
 SELECT pg_temp.ok('stale order expired', expire_stale_orders() >= 1);
 SELECT pg_temp.ok('expired releases reservation', (SELECT stock_reserved = 0 AND stock_on_hand = 1 FROM product_variants WHERE sku = 'P4-S1'));
 SELECT pg_temp.ok('expired status', (SELECT status = 'expired' FROM orders WHERE idempotency_key = 'key-rzp-0000000000002'));
-SELECT attach_gateway_order((SELECT id FROM orders WHERE idempotency_key = 'key-rzp-0000000000002'), 'order_TEST000002');
 
 -- ---------- Oversell via checkout ----------
 SELECT pg_temp.act('00000000-0000-4000-a000-0000000000a2');
